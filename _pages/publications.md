@@ -26,7 +26,7 @@ G. Liu, J. Ye, **P. Gao**, W. Liu, J. Luan, Y. Liu, and Y. Li, "SimuWoB: Simulat
 
 W. Xu, K. Huang, Y. Feng, J. Li, Y. Chen, Y. Liu, Z. Jiang, H. Qu, **P. Gao**, W. Liu, J. Luan, X. Hu, and B. An, "How Mobile World Model Guides GUI Agents?" arXiv preprint arXiv:2605.10347, 2026.
 
-Y. Chen\*, **P. Gao**\*, Q. Wu, K. Huang, Y. Liu, H. Qu, K. Shao, and J. Luan, "World Models for Digital Agents: An Agent-Centric Survey." DOI: 10.20944/preprints202611.0462/v1, 2026. [[Code](https://github.com/Darwin-Agent/awesome-world-models-for-digital-agents)]
+Y. Chen\*, **P. Gao**\*, Q. Wu, K. Huang, Y. Liu, H. Qu, K. Shao, and J. Luan, "World Models for Digital Agents: An Agent-Centric Survey." 2026. [[Paper](https://www.preprints.org/manuscript/202611.0462/v1)] [[Code](https://github.com/Darwin-Agent/awesome-world-models-for-digital-agents)]
 
 Y. Shang, **P. Gao**, Y. Yang, J. Ma, W. Liu, J. Luan, and J. Su, "ExPosST: Explicit Positioning with Adaptive Masking for LLM-Based Simultaneous Machine Translation." arXiv preprint arXiv:2603.14903, 2026.
 
@@ -36,7 +36,7 @@ L. Gao, L. Zhang, S. Wang, **P. Gao**, W. Liu, J. Luan, S. Wang, Y. Li, and M. X
 
 **P. Gao**, Z. He, H. Wu, and H. Wang, "Towards Boosting Many-to-Many Multilingual Machine Translation with Large Language Models." arXiv preprint arXiv:2401.05861, 2024. [[Code](https://github.com/gpengzhi/CrossConST-LLM)]
 
-R. Wang\*, **P. Gao**\*, and M. Wang, "Robust Matrix Completion by Exploiting Dynamic Low-dimensional Structures." DOI: 10.21203/rs.3.rs-420556/v1, 2021.
+R. Wang\*, **P. Gao**\*, and M. Wang, "Robust Matrix Completion by Exploiting Dynamic Low-dimensional Structures." 2021. [[Paper](https://www.researchsquare.com/article/rs-420556/v1)]
 
 Z. Hu, **P. Gao**, A. Bukkittu, and Z. Hu, "Introducing Texar-PyTorch: An ML Library Integrating the Best of TensorFlow into PyTorch." 2019. [[Blog](https://medium.com/@Petuum/introducing-texar-pytorch-an-ml-library-integrating-the-best-of-tensorflow-into-pytorch-ea6e5f8e65a3)] [[Blog (in Chinese)](https://www.jiqizhixin.com/articles/2019-10-30-12)] [[Code](https://github.com/asyml/texar-pytorch)]
 
