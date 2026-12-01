@@ -12,6 +12,8 @@ author_profile: true
 **✍️ Preprints & Technical Reports**
 ------
 
+W. Meng, S. Lu, G. Han, Y. Li, Y. Liu, K. Guo, J. Qiao, Y. Cheng, Y. Xu, X. Wang, W. Wu, **P. Gao**, Z. Liu, H. Qu, J. Liang, Z. Zhang, Y. Xie, J. Luan, and K. Shao, "World Intelligence Agent: Unifying World Modeling and Action Learning for Digital Agents." 2026. [[Paper](https://www.alphaxiv.org/abs/2611.world-intelligence-agent-world-modeling)] [[Project](https://darwin-agent.github.io/WIA/)] [[Code](https://github.com/Darwin-Agent/WIA)]
+
 B. Han, Q. Wang, S. Liu, Z. Xiong, C. Wu, Y. Li, **P. Gao**, W. Liu, J. Luan, H. Qu, Y. Song, and Z. Cai, "Learning Reliable GUI Agents under Imperfect Priors." arXiv preprint arXiv:2609.39547, 2026.
 
 T. Xiong, X. Hu, W. Wang, Q. Wu, C. Wu, **P. Gao**, W. Liu, J. Luan, and S. Zhang, "Task-Adaptive Rubrics for GUI Reward Modeling." arXiv preprint arXiv:2608.24174, 2026.
