@@ -32,8 +32,6 @@ Y. Shang, **P. Gao**, Y. Yang, J. Ma, W. Liu, J. Luan, and J. Su, "ExPosST: Expl
 
 Y. Shang\*, **P. Gao**\*, W. Liu, J. Luan, and J. Su, "Scaling Model and Data for Multilingual Machine Translation with Open Large Language Models." arXiv preprint arXiv:2602.11961, 2026. [[Code](https://github.com/xiaomi-research/gemmax)] [[Model](https://huggingface.co/collections/xiaomi-research/milmmt-46)]
 
-L. Gao, L. Zhang, S. Wang, **P. Gao**, W. Liu, J. Luan, S. Wang, Y. Li, and M. Xu, "MobileViews: A Million-scale and Diverse Mobile GUI Dataset." arXiv preprint arXiv:2409.14337, 2024. [[Data](https://huggingface.co/datasets/mllmTeam/MobileViews)]
-
 **P. Gao**, Z. He, H. Wu, and H. Wang, "Towards Boosting Many-to-Many Multilingual Machine Translation with Large Language Models." arXiv preprint arXiv:2401.05861, 2024. [[Code](https://github.com/gpengzhi/CrossConST-LLM)]
 
 R. Wang\*, **P. Gao**\*, and M. Wang, "Robust Matrix Completion by Exploiting Dynamic Low-dimensional Structures." 2021. [[Paper](https://www.researchsquare.com/article/rs-420556/v1)]
@@ -55,6 +53,8 @@ Z. Hu, **P. Gao**, A. Bukkittu, and Z. Hu, "Introducing Texar-PyTorch: An ML Lib
 
 **🎙️ Conference Publications**
 ------
+
+L. Zhang, L. Gao, S. Wang, G. Xie, **P. Gao**, W. Liu, J. Ren, S. Wang, Y. Li, and M. Xu, "MobileViews: Scalable and High-Fidelity Data Collection for Mobile GUI Agents." Proc. of the 15th International Conference on Learning Representations (ICLR), April 2027. [[Data](https://huggingface.co/datasets/mllmTeam/MobileViews)]
 
 C. Zhang, W. Cao, L. Zhang, Y. Chen, **P. Gao**, W. Liu, J. Luan, C. Li, and L. Zou, "From Constraint to Guidance: Progressive Process Rewards for GUI Agents." Proc. of the 20th ACM International Conference on Web Search and Data Mining (WSDM), February 2027.
 
