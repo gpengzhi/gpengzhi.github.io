@@ -61,3 +61,43 @@ html[data-theme="dark"] .badge-highlight {
   background-color: rgba(253, 186, 116, 0.15);
   border-color: rgba(253, 186, 116, 0.45);
 }
+
+/* Scrollable News box on the About page, theme-aware border and scrollbar */
+:root {
+  --news-box-border: #e1e1e1;
+  --news-box-scrollbar: #c7cbce;
+}
+
+html[data-theme="dark"] {
+  --news-box-border: rgba(255, 255, 255, 0.22);
+  --news-box-scrollbar: rgba(255, 255, 255, 0.3);
+}
+
+.news-box {
+  height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--news-box-border);
+  border-radius: 4px;
+  padding: 0.6em 1em 0.6em 1.2em;
+  margin-bottom: 1.2em;
+  scrollbar-width: thin;
+  scrollbar-color: var(--news-box-scrollbar) transparent;
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--news-box-scrollbar);
+    border-radius: 4px;
+  }
+}

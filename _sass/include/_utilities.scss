@@ -100,6 +100,13 @@ body:hover .visually-hidden button {
   text-align: justify;
 }
 
+/* Justified text leaves awkward gaps on narrow screens */
+@media screen and (max-width: 768px) {
+  .text-justify {
+    text-align: left;
+  }
+}
+
 .text-nowrap {
   white-space: nowrap;
 }

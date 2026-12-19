@@ -21,8 +21,8 @@ I am an older version of the guy on the left and currently a Research Engineer w
 **📰 News**
 ------
 
-<div style="height: 340px; overflow-y: auto; border: 1px solid #e1e1e1; border-radius: 4px; padding: 0.6em 1em 0.6em 1.2em; margin-bottom: 1.2em;">
-  <ul style="margin: 0; padding-left: 1.2em;">
+<div class="news-box">
+  <ul>
     <li>🎉 <strong>Dec 2026</strong> — One paper accepted to ICLR 2027.</li>
     <li>🎉 <strong>Nov 2026</strong> — One paper accepted to WSDM 2027.</li>
     <li>🎉 <strong>Sep 2026</strong> — One paper accepted to NeurIPS 2026.</li>
