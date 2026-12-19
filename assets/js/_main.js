@@ -13,13 +13,18 @@ let setTheme = (theme) => {
     $("html").attr("data-theme") ||
     browserPref;
 
-  if (use_theme === "dark") {
+  const isDark = use_theme === "dark";
+
+  if (isDark) {
     $("html").attr("data-theme", "dark");
-    $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
+
+  // Keep the browser UI (address bar, form controls) and the toggle state in sync.
+  // The sun/moon icons themselves are switched with CSS via html[data-theme="dark"].
+  $('meta[name="theme-color"]').attr("content", isDark ? "#0f1216" : "#ffffff");
+  $("#theme-toggle a").attr("aria-pressed", isDark ? "true" : "false");
 };
 
 // Toggle the theme manually
@@ -63,6 +68,7 @@ $(document).ready(function () {
   $(".author__urls-wrapper button").on("click", function () {
     $(".author__urls").fadeToggle("fast", function () { });
     $(".author__urls-wrapper button").toggleClass("open");
+    $(this).attr("aria-expanded", $(this).hasClass("open") ? "true" : "false");
   });
 
   // Restore the follow menu if toggled on a window resize

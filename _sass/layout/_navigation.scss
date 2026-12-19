@@ -175,7 +175,8 @@
 .greedy-nav {
   position: relative;
   min-width: 250px;
-  background: var(--global-bg-color);
+  padding-right: 2.75rem; /* reserve room for the theme toggle */
+  background: transparent;
 
   a {
     display: block;
@@ -192,11 +193,11 @@
   button {
     position: absolute;
     height: 2.5rem;
-    right: 0;
+    right: 2.75rem;
     padding: 0 0.5rem;
     border: 0;
     outline: none;
-    background-color: var(--global-bg-color);
+    background-color: transparent;
     color: var(--global-text-color);
     cursor: pointer;
     z-index: 100;
@@ -226,11 +227,43 @@
     }
 
     #theme-toggle {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      display: block;
+      margin: 0;
+      padding: 0;
+      transform: translateY(-50%);
+
       a {
-        width: 25px;
-        display: flex;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
+        width: 2.125rem;
+        height: 2.125rem;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--global-border-color);
+        border-radius: 50%;
+        background: var(--surface-1);
+        color: var(--global-text-color-light);
+        font-size: 0.85rem;
         cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+          color: var(--global-link-color);
+          border-color: var(--accent-border);
+          background: var(--accent-soft);
+        }
+
+        &:before {
+          display: none; /* no underline on the round toggle */
+        }
+      }
+
+      .theme-toggle__moon {
+        display: none;
       }
     }
 
@@ -242,8 +275,9 @@
         position: absolute;
         left: 0;
         bottom: 0;
-        height: 4px;
-        background: var(--global-border-color);
+        height: 2px;
+        border-radius: 999px;
+        background: var(--accent);
         width: 100%;
         -webkit-transition: $global-transition;
         transition: $global-transition;
@@ -265,21 +299,32 @@
     top: 100%;
     right: 0;
     margin-top: 15px;
-    padding: 5px;
+    padding: 6px;
     border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
+    border-radius: 10px;
     background: var(--global-bg-color);
-    box-shadow: 0 0 10px rgba(#000, 0.25);
+    box-shadow: var(--shadow-md);
 
     a {
       margin: 0;
-      padding: 10px 20px;
+      padding: 8px 14px;
+      border-radius: 6px;
       font-size: $type-size-5;
+
+      &:before {
+        display: none;
+      }
 
       &:hover {
         color: var(--global-masthead-link-color-hover);
-        background: var(--global-border-color);
+        background: var(--surface-1);
       }
+    }
+
+    .selected a {
+      color: var(--accent);
+      border-bottom: 0;
+      font-weight: 700;
     }
 
     &:before {
@@ -316,6 +361,17 @@
         border-bottom: none;
       }
     }
+  }
+}
+
+/* Show the moon in dark mode, the sun in light mode */
+html[data-theme="dark"] .greedy-nav .visible-links #theme-toggle {
+  .theme-toggle__sun {
+    display: none;
+  }
+
+  .theme-toggle__moon {
+    display: inline-block;
   }
 }
 

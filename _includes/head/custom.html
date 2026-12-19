@@ -13,5 +13,21 @@
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
+<script>
+  /* Apply the saved (or OS-preferred) color theme before first paint to avoid a flash */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      if (t === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", "#0f1216");
+      }
+    } catch (e) {}
+  })();
+</script>
 
 <!-- end custom head snippets -->

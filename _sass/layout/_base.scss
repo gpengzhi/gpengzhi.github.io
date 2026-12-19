@@ -15,7 +15,9 @@ body {
   margin: 0;
   padding: $masthead-height 0 0;
   font-family: $global-font-family;
-  line-height: 1.5;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   /* push the footer to the bottom even on short pages */
   display: flex;
@@ -33,6 +35,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
   font-family: $header-font-family;
   font-weight: bold;
+  letter-spacing: -0.015em;
 }
 
 h1 {
@@ -264,8 +267,8 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: #000;
-      border-bottom-color: #000;
+      color: var(--global-link-color-hover);
+      border-bottom-color: var(--global-link-color-hover);
     }
   }
 }

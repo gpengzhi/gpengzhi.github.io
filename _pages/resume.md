@@ -6,20 +6,69 @@ permalink: /resume/
 author_profile: true
 ---
 
-[[Curriculum Vitae](/files/resume_en/resume_en.pdf)] [[中文简历](/files/resume_cn/resume-zh_CN.pdf)]
+<div class="hero__actions">
+  <a class="btn-pill btn-pill--primary" href="/files/resume_en/resume_en.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Curriculum Vitae</a>
+  <a class="btn-pill" href="/files/resume_cn/resume-zh_CN.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>中文简历</a>
+</div>
 
-**🎓 Education**
-------
-* 2013 - 2017: Ph.D. in Electrical Engineering, Rensselaer Polytechnic Institute, NY, USA.
-* 2011 - 2013: M.S. in Electrical Engineering, University of Pennsylvania, PA, USA.
-* 2007 - 2011: B.S. in Electronic and Information Engineering, Xidian University, China.
+## Education {#education}
 
-**💼 Work Experience**
-------
-* 2024 - present:     Xiaomi Inc., Research Engineer.
-* 2020 - 2024:        Baidu Inc., Staff Research Engineer.
-* 2018 - 2020:        Petuum Inc., Data Scientist / Machine Learning Engineer.
-* 2010 - 2011:        Microsoft Research Asia, Research Intern.
+<ul class="timeline">
+  <li class="timeline__item">
+    <span class="timeline__date">2013 – 2017</span>
+    <div class="timeline__body">
+      <div class="timeline__title">Ph.D. in Electrical Engineering</div>
+      <div class="timeline__meta">Rensselaer Polytechnic Institute, NY, USA</div>
+    </div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__date">2011 – 2013</span>
+    <div class="timeline__body">
+      <div class="timeline__title">M.S. in Electrical Engineering</div>
+      <div class="timeline__meta">University of Pennsylvania, PA, USA</div>
+    </div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__date">2007 – 2011</span>
+    <div class="timeline__body">
+      <div class="timeline__title">B.S. in Electronic and Information Engineering</div>
+      <div class="timeline__meta">Xidian University, China</div>
+    </div>
+  </li>
+</ul>
+
+## Work Experience {#work-experience}
+
+<ul class="timeline">
+  <li class="timeline__item">
+    <span class="timeline__date">2024 – present</span>
+    <div class="timeline__body">
+      <div class="timeline__title">Research Engineer</div>
+      <div class="timeline__meta">Xiaomi Inc.</div>
+    </div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__date">2020 – 2024</span>
+    <div class="timeline__body">
+      <div class="timeline__title">Staff Research Engineer</div>
+      <div class="timeline__meta">Baidu Inc.</div>
+    </div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__date">2018 – 2020</span>
+    <div class="timeline__body">
+      <div class="timeline__title">Data Scientist / Machine Learning Engineer</div>
+      <div class="timeline__meta">Petuum Inc.</div>
+    </div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__date">2010 – 2011</span>
+    <div class="timeline__body">
+      <div class="timeline__title">Research Intern</div>
+      <div class="timeline__meta">Microsoft Research Asia</div>
+    </div>
+  </li>
+</ul>
 
 <!--
 
@@ -36,57 +85,79 @@ author_profile: true
 
 -->
 
-**👥 Research Interns / Students Mentored**
-------
-* Xiaoyu Ma, Southeast University, 2026.
-* Chuang Han, Institute of Automation, Chinese Academy of Sciences, 2026.
-* Tao Xiong, Zhejiang University, 2025 and 2026.
-* Zhizhuo Yang, Peking University, 2025.
-* Wenzong Zhang, Beijing Institute of Technology, 2025.
-* Longxi Gao, Beijing University of Posts and Telecommunications, 2025.
-* Renren Jin, Tianjin University, 2025.
-* Changyu Chen, Renmin University of China, 2024 and 2025.
-* Yuzhe Shang, Xiamen University, 2024 and 2025.
-* Menglong Cui, Tianjin University, 2024 and 2025.
-* Xuanfu Wu, Institute of Computing Technology, Chinese Academy of Sciences, 2021 and 2022.
-* Jicheng Li, Institute of Computing Technology, Chinese Academy of Sciences, 2021.
+## Research Interns / Students Mentored {#mentored}
 
-**🏛 Professional Activities & Service**
-------
-* Area Chair:
-    * The Association for Computational Linguistics Rolling Review (ACL ARR)
-* Journal Reviewer:
-    * IEEE Transactions on Signal Processing
-    * IEEE Transactions on Audio, Speech and Language Processing
-    * IEEE Transactions on Smart Grid
-    * IEEE Transactions on Automatic Control
-    * IEEE Transactions on Power Delivery
-    * IEEE/ACM Transactions on Networking
-    * IEEE Signal Processing Letters
-    * Annals of Mathematics and Artificial Intelligence
-    * Journal of Data-centric Machine Learning Research (DMLR)
-* Program Committee Member / Conference Reviewer:
-    * The Conference on Uncertainty in Artificial Intelligence (UAI)
-    * The Annual AAAI Conference on Artificial Intelligence (AAAI)
-    * The Conference on Neural Information Processing Systems (NeurIPS)
-    * The International Conference on Learning Representations (ICLR)
-    * The International Conference on Machine Learning (ICML)
-    * The Association for Computational Linguistics Rolling Review (ACL ARR)
-    * The Annual Meeting of the Association for Computational Linguistics (ACL)
-    * The Conference on Empirical Methods in Natural Language Processing (EMNLP)
-    * The Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL)
-    * The Conference of the European Chapter of the Association for Computational Linguistics (EACL)
-    * The International Conference on Computational Linguistics (COLING)
-    * The Conference on Language Modeling (COLM)
-    * The China National Conference on Computational Linguistics (CCL)
-    * The CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC)
-    * SIAM International Conference on Data Mining (SDM)
-    * The ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)
-    * IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
-    * IEEE/CVF International Conference on Computer Vision (ICCV)
-    * The European Conference on Computer Vision (ECCV)
-    * British Machine Vision Conference (BMVC)
-    * IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm)
-    * American Control Conference (ACC)
-    * Intelligent System Applications to Power Systems Conference (ISAP)
-    * International Conference on Intelligent Multilingual Information Processing (IMLIP)
+<ul class="mentor-list">
+  <li><span class="mentor-name">Xiaoyu Ma</span><span class="mentor-meta">Southeast University · 2026</span></li>
+  <li><span class="mentor-name">Chuang Han</span><span class="mentor-meta">Institute of Automation, Chinese Academy of Sciences · 2026</span></li>
+  <li><span class="mentor-name">Tao Xiong</span><span class="mentor-meta">Zhejiang University · 2025, 2026</span></li>
+  <li><span class="mentor-name">Zhizhuo Yang</span><span class="mentor-meta">Peking University · 2025</span></li>
+  <li><span class="mentor-name">Wenzong Zhang</span><span class="mentor-meta">Beijing Institute of Technology · 2025</span></li>
+  <li><span class="mentor-name">Longxi Gao</span><span class="mentor-meta">Beijing University of Posts and Telecommunications · 2025</span></li>
+  <li><span class="mentor-name">Renren Jin</span><span class="mentor-meta">Tianjin University · 2025</span></li>
+  <li><span class="mentor-name">Changyu Chen</span><span class="mentor-meta">Renmin University of China · 2024, 2025</span></li>
+  <li><span class="mentor-name">Yuzhe Shang</span><span class="mentor-meta">Xiamen University · 2024, 2025</span></li>
+  <li><span class="mentor-name">Menglong Cui</span><span class="mentor-meta">Tianjin University · 2024, 2025</span></li>
+  <li><span class="mentor-name">Xuanfu Wu</span><span class="mentor-meta">Institute of Computing Technology, Chinese Academy of Sciences · 2021, 2022</span></li>
+  <li><span class="mentor-name">Jicheng Li</span><span class="mentor-meta">Institute of Computing Technology, Chinese Academy of Sciences · 2021</span></li>
+</ul>
+
+## Professional Activities & Service {#service}
+
+<div class="service-row">
+  <div class="service-label">Area Chair</div>
+  <div class="service-items">
+    <ul class="tag-list">
+      <li><span class="tag" title="The Association for Computational Linguistics Rolling Review">ACL ARR</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="service-row">
+  <div class="service-label">Journal Reviewer</div>
+  <div class="service-items">
+    <ul class="tag-list">
+      <li><span class="tag" title="IEEE Transactions on Signal Processing">IEEE TSP</span></li>
+      <li><span class="tag" title="IEEE Transactions on Audio, Speech and Language Processing">IEEE TASLP</span></li>
+      <li><span class="tag" title="IEEE Transactions on Smart Grid">IEEE TSG</span></li>
+      <li><span class="tag" title="IEEE Transactions on Automatic Control">IEEE TAC</span></li>
+      <li><span class="tag" title="IEEE Transactions on Power Delivery">IEEE TPWRD</span></li>
+      <li><span class="tag" title="IEEE/ACM Transactions on Networking">IEEE/ACM ToN</span></li>
+      <li><span class="tag" title="IEEE Signal Processing Letters">IEEE SPL</span></li>
+      <li><span class="tag" title="Annals of Mathematics and Artificial Intelligence">AMAI</span></li>
+      <li><span class="tag" title="Journal of Data-centric Machine Learning Research">DMLR</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="service-row">
+  <div class="service-label">Program Committee / Conference Reviewer</div>
+  <div class="service-items">
+    <ul class="tag-list">
+      <li><span class="tag" title="The Conference on Uncertainty in Artificial Intelligence">UAI</span></li>
+      <li><span class="tag" title="The Annual AAAI Conference on Artificial Intelligence">AAAI</span></li>
+      <li><span class="tag" title="The Conference on Neural Information Processing Systems">NeurIPS</span></li>
+      <li><span class="tag" title="The International Conference on Learning Representations">ICLR</span></li>
+      <li><span class="tag" title="The International Conference on Machine Learning">ICML</span></li>
+      <li><span class="tag" title="The Association for Computational Linguistics Rolling Review">ACL ARR</span></li>
+      <li><span class="tag" title="The Annual Meeting of the Association for Computational Linguistics">ACL</span></li>
+      <li><span class="tag" title="The Conference on Empirical Methods in Natural Language Processing">EMNLP</span></li>
+      <li><span class="tag" title="The Annual Conference of the North American Chapter of the Association for Computational Linguistics">NAACL</span></li>
+      <li><span class="tag" title="The Conference of the European Chapter of the Association for Computational Linguistics">EACL</span></li>
+      <li><span class="tag" title="The International Conference on Computational Linguistics">COLING</span></li>
+      <li><span class="tag" title="The Conference on Language Modeling">COLM</span></li>
+      <li><span class="tag" title="The China National Conference on Computational Linguistics">CCL</span></li>
+      <li><span class="tag" title="The CCF International Conference on Natural Language Processing and Chinese Computing">NLPCC</span></li>
+      <li><span class="tag" title="SIAM International Conference on Data Mining">SDM</span></li>
+      <li><span class="tag" title="The ACM SIGKDD Conference on Knowledge Discovery and Data Mining">KDD</span></li>
+      <li><span class="tag" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition">CVPR</span></li>
+      <li><span class="tag" title="IEEE/CVF International Conference on Computer Vision">ICCV</span></li>
+      <li><span class="tag" title="The European Conference on Computer Vision">ECCV</span></li>
+      <li><span class="tag" title="British Machine Vision Conference">BMVC</span></li>
+      <li><span class="tag" title="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">SmartGridComm</span></li>
+      <li><span class="tag" title="American Control Conference">ACC</span></li>
+      <li><span class="tag" title="Intelligent System Applications to Power Systems Conference">ISAP</span></li>
+      <li><span class="tag" title="International Conference on Intelligent Multilingual Information Processing">IMLIP</span></li>
+    </ul>
+  </div>
+</div>

@@ -4,6 +4,7 @@
 
 .archive {
   margin-bottom: 2em;
+  max-width: 54rem;
 
   @include breakpoint($medium) {
     @include span(12 of 12);
@@ -16,9 +17,13 @@
 
   a {
     text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
 
     &:hover {
       text-decoration: underline;
+      text-decoration-color: currentColor;
 
       img {
         box-shadow: 0 0 10px rgba(#000, 0.25);

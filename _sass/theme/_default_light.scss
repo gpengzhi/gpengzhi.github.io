@@ -2,7 +2,7 @@
     DEFAULT THEME - LIGHT VERSION
     ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #2f7f93;
+$primary-color              : #0b6e86;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -11,7 +11,7 @@ $lighter-gray               : mix(#fff, $gray, 90%);
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #2f7f93;
+$info-color                 : #0b6e86;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -28,21 +28,37 @@ $sidebar-screen-min-width   : 1024px;
 
 /* Default light theme for the site */
 :root {
-    --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #fff;
-    --global-footer-bg-color            : #f2f3f3;
-    --global-border-color               : #{$lighter-gray};
-    --global-dark-border-color          : #bdc1c4;
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : mix(#fff,  #{$dark-gray}, 25%);
-    --global-link-color                 : #2b7a8d;
-    --global-link-color-hover           : mix(#000, #2f7f93, 25%);
-    --global-link-color-visited         : #3f7686;
-    --global-masthead-link-color        : #{$dark-gray};
-    --global-masthead-link-color-hover  : mix(#000, #{$gray}, 25%);    
-    --global-text-color                 : #{$dark-gray};
-    --global-text-color-light           : #{$light-gray};
-    --global-thead-color                : #{$lighter-gray};
-}
+    color-scheme: light;
 
+    --global-base-color                 : #0b6e86;
+    --global-bg-color                   : #ffffff;
+    --global-footer-bg-color            : #f6f8fa;
+    --global-border-color               : #e3e8ee;
+    --global-dark-border-color          : #c9d1d9;
+    --global-code-background-color      : #f6f8fa;
+    --global-code-text-color            : #1f2328;
+    --global-fig-caption-color          : #57606a;
+    --global-link-color                 : #0b6e86;
+    --global-link-color-hover           : #085468;
+    --global-link-color-visited         : #0b5e75;
+    --global-masthead-link-color        : #1f2328;
+    --global-masthead-link-color-hover  : #0b6e86;
+    --global-text-color                 : #1f2328;
+    --global-text-color-light           : #57606a;
+    --global-thead-color                : #eef2f5;
+
+    /* Accent and surface tokens used by the custom components in main.scss */
+    --accent                            : #0b6e86;
+    --accent-contrast                   : #ffffff;
+    --accent-soft                       : #e8f4f7;
+    --accent-border                     : #b5dbe5;
+    --surface-1                         : #f6f8fa;
+    --surface-2                         : #eef2f5;
+    --figure-bg                         : #f6f8fa;
+    --news-dot-paper                    : #d97706;
+    --news-dot-release                  : #0f9d6b;
+    --shadow-sm                         : 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md                         : 0 12px 32px -12px rgba(15, 23, 42, 0.22);
+    --masthead-bg                       : rgba(255, 255, 255, 0.82);
+    --selection-bg                      : rgba(11, 110, 134, 0.18);
+}

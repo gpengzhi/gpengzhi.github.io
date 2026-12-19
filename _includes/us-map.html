@@ -1,7 +1,13 @@
 <!-- Interactive US states-visited map. Self-contained (scoped CSS + inline SVG + vanilla JS),
      no build step, no external dependencies. State geometry: public-domain Wikipedia "Blank US Map". -->
 <div class="us-map" aria-label="Map of U.S. states visited">
-  <div class="us-map-count"><strong class="us-map-num">0</strong> / 50 states visited</div>
+  <div class="us-map-head">
+    <div class="us-map-count"><strong class="us-map-num">0</strong> / 50 states visited</div>
+    <div class="us-map-legend" aria-hidden="true">
+      <span class="us-map-legend__item"><i class="us-map-swatch us-map-swatch--visited"></i>Visited</span>
+      <span class="us-map-legend__item"><i class="us-map-swatch"></i>Not visited</span>
+    </div>
+  </div>
   <div class="us-map-frame">
     <svg viewBox="0 0 959 593" role="img" aria-label="United States map; visited states shaded green">
       <g class="state" data-code="AL" data-name="Alabama"><path d="M 631.30647,460.41572 L 629.81587,446.09422 L 627.06763,427.34158 L 627.22929,413.27709 L 628.03759,382.23824 L 627.87593,365.58718 L 628.04102,359.16812 L 672.5255,355.54867 L 672.3777,357.73109 L 672.53936,359.83269 L 673.18601,363.22756 L 676.58089,371.14893 L 679.00579,381.01024 L 680.46074,387.15335 L 682.07734,392.00317 L 683.5323,398.95458 L 685.63388,405.25934 L 688.22045,408.65423 L 688.70543,412.04909 L 690.64537,412.8574 L 690.80703,414.95899 L 689.02875,419.80881 L 688.54377,423.04203 L 688.38211,424.98195 L 689.99873,429.3468 L 690.32205,434.68159 L 689.51373,437.10651 L 690.16039,437.91481 L 691.61533,438.72311 L 691.94347,441.61193 L 686.34581,441.25838 L 679.55606,441.90503 L 654.01366,444.81491 L 643.6021,446.22168 L 643.38072,449.09908 L 645.15899,450.87735 L 647.74556,452.81727 L 648.32642,460.75271 L 642.78436,463.32561 L 640.03614,463.00229 L 642.78436,461.06236 L 642.78436,460.0924 L 639.71282,454.11096 L 637.44957,453.46432 L 635.99462,457.82915 L 634.70134,460.57738 L 634.0547,460.41572 L 631.30647,460.41572 z"/></g>
@@ -62,20 +68,44 @@
 </div>
 
 <style>
-.us-map { max-width: 620px; margin: 0.4em 0 1em; padding-left: 2em; }
-.us-map-count { font-size: 0.95em; margin-bottom: 0.5em; color: var(--global-text-color, #333); }
-.us-map-count .us-map-num { color: #2f8f46; }
-.us-map-note { font-size: 0.85em; margin-top: 0.5em; color: var(--global-text-color, #333); }
-.us-map-frame { position: relative; }
+.us-map {
+  --usmap-unvisited: #dde3ea;
+  --usmap-unvisited-hover: #c4ccd6;
+  --usmap-visited: #2f8f46;
+  --usmap-visited-hover: #24713a;
+  --usmap-visited-text: #237a3a;
+  --usmap-stroke: #ffffff;
+  --usmap-bg: #ffffff;
+  max-width: 640px;
+  margin: 0.4em 0 1.2em;
+}
+html[data-theme="dark"] .us-map {
+  --usmap-unvisited: #2a323d;
+  --usmap-unvisited-hover: #3a4553;
+  --usmap-visited: #3fa95a;
+  --usmap-visited-hover: #55c170;
+  --usmap-visited-text: #55c170;
+  --usmap-stroke: #0f1216;
+  --usmap-bg: #151a21;
+}
+.us-map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4em 1em; margin-bottom: 0.55em; }
+.us-map-count { font-size: 0.95em; color: var(--global-text-color, #333); }
+.us-map-count .us-map-num { color: var(--usmap-visited-text); font-variant-numeric: tabular-nums; }
+.us-map-legend { display: flex; gap: 0.9em; font-size: 0.78em; color: var(--global-text-color-light, #57606a); }
+.us-map-legend__item { display: inline-flex; align-items: center; gap: 0.4em; }
+.us-map-swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 3px; background: var(--usmap-unvisited); }
+.us-map-swatch--visited { background: var(--usmap-visited); }
+.us-map-frame { position: relative; padding: 0.6em; border: 1px solid var(--global-border-color, #e3e8ee); border-radius: 12px; background: var(--usmap-bg); }
 .us-map svg { width: 100%; height: auto; display: block; }
-.us-map .state path { fill: #dcdcdc; stroke: #fff; stroke-width: 1; stroke-linejoin: round;
+.us-map .state path { fill: var(--usmap-unvisited); stroke: var(--usmap-stroke); stroke-width: 1; stroke-linejoin: round;
   transition: fill .15s ease; }
-.us-map .state.visited path { fill: #2f8f46; }
-.us-map .state:hover path { fill: #c2c2c2; cursor: default; }
-.us-map .state.visited:hover path { fill: #24713a; }
+.us-map .state.visited path { fill: var(--usmap-visited); }
+.us-map .state:hover path { fill: var(--usmap-unvisited-hover); cursor: default; }
+.us-map .state.visited:hover path { fill: var(--usmap-visited-hover); }
 .us-map-tip { position: absolute; pointer-events: none; z-index: 5; background: rgba(30,30,30,.92);
   color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; white-space: nowrap;
   transform: translate(-50%, -130%); }
+.us-map-note { font-size: 0.85em; margin-top: 0.55em; color: var(--global-text-color-light, #57606a); }
 </style>
 
 <script>

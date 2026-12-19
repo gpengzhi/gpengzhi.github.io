@@ -48,13 +48,18 @@
   /* for dark backgrounds */
 
   &--inverse {
-    color: var(--global-text-color-light) !important;
+    color: var(--global-text-color) !important;
     border: 1px solid var(--global-border-color) !important; /* override*/
-    background-color: var(--global-bg-color);
+    background-color: var(--surface-1);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4em 0.95em;
 
     &:hover {
-      color: #fff !important;
-      border-color: var(--global-text-color-light);
+      color: var(--global-link-color) !important;
+      border-color: var(--accent-border) !important;
+      background-color: var(--accent-soft);
     }
   }
 

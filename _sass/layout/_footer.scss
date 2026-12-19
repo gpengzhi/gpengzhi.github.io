@@ -3,14 +3,10 @@
    ========================================================================== */
 
 .page__footer {
-  @include clearfix;
   background-color: var(--global-footer-bg-color);
   color: var(--global-text-color-light);
 
-  float: left;
-  margin-left: 0;
-  margin-right: 0;
-  margin-top: 3em;
+  margin-top: 4em;
   width: 100%;
   clear: both;
 
@@ -21,15 +17,14 @@
           animation: intro 0.3s both;
   -webkit-animation-delay: 0.45s;
           animation-delay: 0.45s;
-  border-top: 1px solid var(--global-dark-border-color);
+  border-top: 1px solid var(--global-border-color);
 
   footer {
+    @include container;
     @include clearfix;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 1em;
-    max-width: 100%;
-    padding: 0 1em 1em;
+    padding: 0 1em;
 
     @include breakpoint($x-large) {
       max-width: $x-large;
@@ -41,52 +36,51 @@
     text-decoration: none;
 
     &:hover {
+      color: var(--global-link-color);
       text-decoration: underline;
     }
   }
+}
 
-  .fas,
-  .fab,
-  .far,
-  .fal {
-    color: var(--global-text-color-light);
-  }
+.page__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.3rem 0 1.45rem;
 }
 
 .page__footer-copyright {
   font-family: $global-font-family;
-  font-size: $type-size-7;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
 }
 
-.page__footer-follow {
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-  }
+.page__footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   li {
-    display: inline-block;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    font-family: $sans-serif-narrow;
-    font-size: $type-size-6;
-    text-transform: uppercase;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
   }
 
-  li + li:before {
-    content: "";
-    padding-right: 5px;
+  .fa,
+  .ai {
+    margin-right: 0.35em;
+    color: var(--global-text-color-light);
   }
+}
 
-  a {
-    padding-right: 10px;
-    font-weight: bold;
-  }
-
-  .social-icons {
-    a {
-      white-space: nowrap;
-    }
-  }
+.page__footer-meta {
+  flex: 1 0 100%;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
 }

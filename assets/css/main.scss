@@ -35,8 +35,41 @@
     "vendor/font-awesome/brands"
 ;
 
+/* ==========================================================================
+   CUSTOM COMPONENTS
+   ========================================================================== */
+
+/* Text selection and keyboard focus */
+
+::selection {
+  background: var(--selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link (first focusable element on the page) */
+
+.skip-link.screen-reader-text:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  box-shadow: var(--shadow-md);
+  font-family: $sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 /* Highlight badges for publication notes (e.g. Oral presentation, Best Paper awards).
    Colors are chosen to read well on both light and dark themes. */
+
 .badge-highlight {
   display: inline-block;
   padding: 0.1em 0.55em;
@@ -55,42 +88,688 @@ html[data-theme="dark"] .badge-highlight {
   border-color: rgba(253, 186, 116, 0.45);
 }
 
-/* Scrollable News box on the About page, theme-aware border and scrollbar */
-:root {
-  --news-box-border: #e1e1e1;
-  --news-box-scrollbar: #c7cbce;
+/* Section headings inside page content (h2) */
+
+.page__content h2,
+.archive > h2 {
+  position: relative;
+  margin-top: 2.4em;
+  margin-bottom: 1em;
+  padding-bottom: 0.45em;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  border-bottom: 1px solid var(--global-border-color);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 2.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
 }
 
-html[data-theme="dark"] {
-  --news-box-border: rgba(255, 255, 255, 0.22);
-  --news-box-scrollbar: rgba(255, 255, 255, 0.3);
+/* Anchor jumps from the section nav should not hide under the masthead */
+
+.page__content h2[id],
+.archive > h2[id] {
+  scroll-margin-top: 5.5rem;
 }
 
-.news-box {
-  height: 340px;
-  overflow-y: auto;
-  border: 1px solid var(--news-box-border);
-  border-radius: 4px;
-  padding: 0.6em 1em 0.6em 1.2em;
-  margin-bottom: 1.2em;
-  scrollbar-width: thin;
-  scrollbar-color: var(--news-box-scrollbar) transparent;
+/* --------------------------------------------------------------------------
+   Hero (About page)
+   -------------------------------------------------------------------------- */
 
-  ul {
+.hero__role {
+  margin: 0 0 0.7em;
+  color: var(--global-text-color-light);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  a {
+    color: var(--accent);
+  }
+}
+
+.page__content .hero__lede {
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0.6rem;
+}
+
+/* On archive pages the action row follows the page title directly */
+
+.page__title + .hero__actions {
+  margin-top: 0.1rem;
+  margin-bottom: 1.8em;
+}
+
+/* --------------------------------------------------------------------------
+   Pills: buttons and inline links
+   -------------------------------------------------------------------------- */
+
+.page__content a.btn-pill,
+.archive a.btn-pill,
+a.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.42em 0.95em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--global-text-color);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  .fa,
+  .ai {
+    color: var(--global-text-color-light);
+    font-size: 0.95em;
+    transition: color 0.15s ease;
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    text-decoration: none;
+
+    .fa,
+    .ai {
+      color: var(--global-link-color);
+    }
+  }
+
+  &--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+
+    .fa,
+    .ai {
+      color: var(--accent-contrast);
+    }
+
+    &:hover {
+      border-color: var(--global-link-color-hover);
+      background: var(--global-link-color-hover);
+      color: var(--accent-contrast);
+
+      .fa,
+      .ai {
+        color: var(--accent-contrast);
+      }
+    }
+  }
+}
+
+.page__content a.link-pill,
+.archive a.link-pill,
+a.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0 0.1em 0.15em 0.2em;
+  padding: 0.08em 0.62em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--global-link-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  .fa {
+    font-size: 0.82em;
+    opacity: 0.75;
+  }
+
+  &:hover {
+    color: var(--global-link-color-hover);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+}
+
+/* Research interest chips (About page) */
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9em 0 1.4em;
+  padding: 0;
+  list-style: none;
+
+  li {
     margin: 0;
-    padding-left: 1.2em;
+    padding: 0.22em 0.8em;
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--global-text-color);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Callout (e.g. Prospective Research Interns)
+   -------------------------------------------------------------------------- */
+
+.callout {
+  margin: 1.8em 0;
+  padding: 1em 1.2em 1.05em 1.25em;
+  border: 1px solid var(--accent-border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 0.95rem;
+  line-height: 1.62;
+
+  p {
+    margin: 0;
   }
 
-  &::-webkit-scrollbar {
-    width: 8px;
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 0.3em;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  &::-webkit-scrollbar-track {
-    background: transparent;
+  &__icon {
+    font-size: 0.95em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   News timeline (About page)
+   -------------------------------------------------------------------------- */
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 6.4em minmax(0, 1fr);
+  gap: 0.3em 0.9em;
+  align-items: baseline;
+  padding: 0.62em 0;
+  border-bottom: 1px dashed var(--global-border-color);
+  line-height: 1.55;
+
+  &:first-child {
+    padding-top: 0.1em;
   }
 
-  &::-webkit-scrollbar-thumb {
-    background-color: var(--news-box-scrollbar);
-    border-radius: 4px;
+  &:last-child {
+    border-bottom: 0;
   }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+    gap: 0.05em;
+    padding: 0.55em 0;
+  }
+}
+
+.news-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--news-dot-paper);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--news-dot-paper) 18%, transparent);
+  }
+}
+
+.news-item--release .news-date::before {
+  background: var(--news-dot-release);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--news-dot-release) 18%, transparent);
+}
+
+.news-text {
+  min-width: 0;
+}
+
+.news-more {
+  margin-top: 0.5em;
+
+  > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.36em 0.9em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+    background: var(--surface-1);
+    color: var(--global-link-color);
+    font-size: 0.82rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 0.42em;
+      height: 0.42em;
+      margin-top: -0.2em;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+  }
+
+  &[open] > summary::after {
+    margin-top: 0.15em;
+    transform: rotate(-135deg);
+  }
+
+  &__hide {
+    display: none;
+  }
+
+  &[open] &__show {
+    display: none;
+  }
+
+  &[open] &__hide {
+    display: inline;
+  }
+
+  .news-list {
+    margin-top: 0.6em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact list (About page)
+   -------------------------------------------------------------------------- */
+
+.contact-list {
+  margin: 0.4em 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 2em 7.5em minmax(0, 1fr);
+    gap: 0 0.75em;
+    align-items: baseline;
+    margin: 0;
+    padding: 0.6em 0;
+    border-bottom: 1px dashed var(--global-border-color);
+    line-height: 1.55;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__icon {
+    color: var(--accent);
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+  &__label {
+    color: var(--global-text-color-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 560px) {
+    li {
+      grid-template-columns: 1.8em minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 0.05em 0.6em;
+      padding: 0.55em 0;
+    }
+
+    &__icon {
+      grid-row: 1 / span 2;
+    }
+
+    &__label,
+    &__value {
+      grid-column: 2;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Publications
+   -------------------------------------------------------------------------- */
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.2em 0 1.4em;
+  padding: 0;
+
+  a {
+    display: inline-block;
+    padding: 0.28em 0.85em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+    background: var(--surface-1);
+    color: var(--global-text-color);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: var(--global-link-color);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+  }
+}
+
+.pub-note {
+  margin: -0.2em 0 1.6em;
+  color: var(--global-text-color-light);
+  font-size: 0.86rem;
+}
+
+.archive .pub-list,
+.page__content .pub-list {
+  p {
+    margin: 0 0 0.9em;
+    line-height: 1.62;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Project figures
+   -------------------------------------------------------------------------- */
+
+.project-figure {
+  display: block;
+  margin: 1.1em 0 2.2em;
+  padding: 12px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 14px;
+  background: var(--figure-bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  &--logo {
+    padding: 28px 16px;
+
+    img {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Resume: timeline, mentored students, service
+   -------------------------------------------------------------------------- */
+
+.timeline {
+  position: relative;
+  margin: 0 0 1.6em;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    bottom: 0.55em;
+    left: 0.36rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--global-border-color);
+  }
+
+  li {
+    margin: 0;
+  }
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.2em minmax(0, 1fr);
+  gap: 0 1.4em;
+  padding: 0.15em 0 1.1em 1.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--global-bg-color);
+  }
+
+  &:last-child {
+    padding-bottom: 0.15em;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 0.05em;
+    padding-bottom: 0.9em;
+  }
+}
+
+.timeline__date {
+  color: var(--global-text-color-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.9;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__body {
+  min-width: 0;
+}
+
+.timeline__title {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.timeline__meta {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.mentor-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.1rem 1.6rem;
+  margin: 0 0 1.4em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.42em 0;
+    border-bottom: 1px dashed var(--global-border-color);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mentor-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mentor-meta {
+  color: var(--global-text-color-light);
+  font-size: 0.82rem;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 11.5em minmax(0, 1fr);
+  gap: 0.5em 1.4em;
+  align-items: start;
+  padding: 1em 0;
+  border-bottom: 1px solid var(--global-border-color);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 0.4em;
+  }
+}
+
+.service-label {
+  padding-top: 0.28em;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2em 0 1.4em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.service-row .tag-list {
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.18em 0.62em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  background: var(--surface-1);
+  color: var(--global-text-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: nowrap;
+  cursor: default;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--global-link-color);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Not found page
+   -------------------------------------------------------------------------- */
+
+.notfound {
+  max-width: 34rem;
 }

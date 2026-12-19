@@ -2,17 +2,17 @@
 
 <div itemscope itemtype="http://schema.org/Person">
   <div class="author__avatar">
-    <img src="{{ site.author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ site.author.name }}" fetchpriority="high" />
+    <img src="{{ site.author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ site.author.name }}" width="175" height="175" fetchpriority="high" />
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ site.author.name }}</h3>
+    <p class="author__name">{{ site.author.name }}</p>
     {% if site.author.bio %}<p class="author__bio">{{ site.author.bio }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
-    <button class="btn btn--inverse" type="button">Links</button>
-    <ul class="author__urls social-icons">
+    <button class="btn btn--inverse" type="button" aria-expanded="false" aria-controls="author-urls">Links <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+    <ul class="author__urls social-icons" id="author-urls">
       {% if site.author.location %}
         <li class="author__desktop"><i class="fas fa-fw fa-location-dot icon-pad-right" aria-hidden="true"></i>{{ site.author.location }}</li>
       {% endif %}
