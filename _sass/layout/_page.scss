@@ -10,6 +10,8 @@
   padding-right: 1em;
   animation: intro 0.3s both;
   animation-delay: 0.35s;
+  flex: 1 0 auto;
+  width: 100%;
 
   @include breakpoint($x-large) {
     max-width: $x-large;
