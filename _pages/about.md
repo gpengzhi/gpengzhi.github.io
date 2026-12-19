@@ -1,6 +1,9 @@
 ---
 permalink: /
 title: "Pengzhi Gao"
+# The masthead already shows the name and the hero opens with the role line,
+# so the visible page heading is omitted (kept for screen readers and SEO).
+hide_title: true
 description: "Pengzhi Gao is a Research Engineer at Xiaomi working on AI agents, including GUI agents, world models, and multilingual machine translation."
 author_profile: true
 redirect_from: 

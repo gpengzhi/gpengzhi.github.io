@@ -125,12 +125,24 @@ html[data-theme="dark"] .badge-highlight {
    -------------------------------------------------------------------------- */
 
 .hero__role {
-  margin: 0 0 0.7em;
+  margin: 0 0 0.8em;
   color: var(--global-text-color-light);
   font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+
+  /* On the home page the role line is the first thing in the main column,
+     so it inherits the short accent bar that the page title carries elsewhere. */
+  &::before {
+    content: "";
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    margin-bottom: 1.05rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
 
   a {
     color: var(--accent);
@@ -138,8 +150,36 @@ html[data-theme="dark"] .badge-highlight {
 }
 
 .page__content .hero__lede {
-  font-size: 1.06rem;
+  font-size: 1.1rem;
   line-height: 1.7;
+}
+
+/* On the home page the masthead already shows the name and the hero opens with
+   the role, so the sidebar keeps only the portrait and the quick links. */
+
+.home .sidebar .author__content {
+  display: none;
+}
+
+@include breakpoint($large) {
+  .home .sidebar .author__urls {
+    margin-top: 16px;
+  }
+}
+
+@include breakpoint(max-width $large - 1px) {
+  .home .sidebar .author__profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .home .sidebar .author__avatar,
+  .home .sidebar .author__urls-wrapper {
+    display: block;
+    flex: 0 0 auto;
+  }
 }
 
 .hero__actions {
