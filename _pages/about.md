@@ -15,10 +15,6 @@ redirect_from:
 
 <p class="hero__lede" markdown="span">I am an older version of the guy on the left and currently a Research Engineer working on AI Agents at [Xiaomi](https://www.mi.com/). I was a Staff Research Engineer at [Baidu NLP](https://nlp.baidu.com/) and a Data Scientist at Petuum, an AI startup founded by [Prof. Eric Xing](https://www.cs.cmu.edu/~epxing/). I received my Ph.D. in Electrical Engineering from the Department of Electrical, Computer, and Systems Engineering at [Rensselaer Polytechnic Institute (RPI)](http://rpi.edu/), under the supervision of [Prof. Meng Wang](https://ecse.rpi.edu/~wang/). I received my M.S. in Electrical Engineering from [University of Pennsylvania (Penn)](http://www.upenn.edu/) and my B.S. (with honors) in Electronic and Information Engineering from [Xidian University](https://en.xidian.edu.cn/). My current research interests include Generative AI and LLM/VLM-based Agents.</p>
 
-<div class="hero__actions">
-  <a class="btn-pill btn-pill--primary" href="/resume/"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>CV</a>
-</div>
-
 <div class="callout" markdown="1">
 <div class="callout__title"><i class="fa-solid fa-graduation-cap callout__icon" aria-hidden="true"></i>Prospective Research Interns</div>
 
