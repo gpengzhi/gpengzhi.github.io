@@ -1,25 +1,26 @@
 /* ==========================================================================
     DEFAULT THEME - DARK VERSION
+    "Warm charcoal & dusty blue": warm near-black ground, soft blue accent
     ========================================================================== */
 
 /* Color codes used for the theme */
-$primary-color              : #62cde4;
+$primary-color              : #97b6d4;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 
-$background                 : #0f1216;
-$background-light           : #1a2029;
-$background-lighter         : #222a35;
-$text                       : #e6e9ee;
-$link                       : #62cde4;
-$link-dark                  : #93e0f0;
-$link-light                 : #7fd6ea;
+$background                 : #15130f;
+$background-light           : #1d1a15;
+$background-lighter         : #26221b;
+$text                       : #eae6dc;
+$link                       : #97b6d4;
+$link-dark                  : #b8cfe6;
+$link-light                 : #8faccb;
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #0b6e86;
+$info-color                 : #1e4466;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -38,35 +39,35 @@ $sidebar-screen-min-width   : 1024px;
 html[data-theme="dark"] {
     color-scheme: dark;
 
-    --global-base-color                 : #0b6e86;
+    --global-base-color                 : #1e4466;
     --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #0b0e12;
-    --global-border-color               : rgba(255, 255, 255, 0.10);
-    --global-dark-border-color          : rgba(255, 255, 255, 0.16);
-    --global-code-background-color      : #171c24;
-    --global-code-text-color            : #c9d1d9;
-    --global-fig-caption-color          : #9aa4b2;
+    --global-footer-bg-color            : #0f0e0b;
+    --global-border-color               : rgba(235, 227, 210, 0.10);
+    --global-dark-border-color          : rgba(235, 227, 210, 0.18);
+    --global-code-background-color      : #1c1a15;
+    --global-code-text-color            : #d9d4c8;
+    --global-fig-caption-color          : #a39c8e;
     --global-link-color                 : #{$link};
     --global-link-color-hover           : #{$link-dark};
     --global-link-color-visited         : #{$link-light};
     --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$link};
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #9aa4b2;
+    --global-text-color-light           : #a39c8e;
     --global-thead-color                : #{$background-light};
 
     /* Accent and surface tokens used by the custom components in main.scss */
     --accent                            : #{$link};
-    --accent-contrast                   : #0f1216;
-    --accent-soft                       : rgba(98, 205, 228, 0.10);
-    --accent-border                     : rgba(98, 205, 228, 0.32);
-    --surface-1                         : #151a21;
-    --surface-2                         : #1b222c;
+    --accent-contrast                   : #15130f;
+    --accent-soft                       : rgba(151, 182, 212, 0.10);
+    --accent-border                     : rgba(151, 182, 212, 0.30);
+    --surface-1                         : #1c1a15;
+    --surface-2                         : #25221b;
     --figure-bg                         : #ffffff;
-    --news-dot-paper                    : #f59e0b;
-    --news-dot-release                  : #34d399;
+    --news-dot-paper                    : #d9a24a;
+    --news-dot-release                  : #5db98f;
     --shadow-sm                         : 0 1px 2px rgba(0, 0, 0, 0.5);
-    --shadow-md                         : 0 16px 40px -16px rgba(0, 0, 0, 0.7);
-    --masthead-bg                       : rgba(15, 18, 22, 0.82);
-    --selection-bg                      : rgba(98, 205, 228, 0.25);
+    --shadow-md                         : 0 18px 44px -18px rgba(0, 0, 0, 0.72);
+    --masthead-bg                       : rgba(21, 19, 15, 0.82);
+    --selection-bg                      : rgba(151, 182, 212, 0.24);
 }

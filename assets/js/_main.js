@@ -23,7 +23,7 @@ let setTheme = (theme) => {
 
   // Keep the browser UI (address bar, form controls) and the toggle state in sync.
   // The sun/moon icons themselves are switched with CSS via html[data-theme="dark"].
-  $('meta[name="theme-color"]').attr("content", isDark ? "#0f1216" : "#ffffff");
+  $('meta[name="theme-color"]').attr("content", isDark ? "#15130f" : "#faf8f4");
   $("#theme-toggle a").attr("aria-pressed", isDark ? "true" : "false");
 };
 
