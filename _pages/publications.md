@@ -129,11 +129,11 @@ M. Wang, J. H. Chow, **P. Gao**, Y. Hao, W. Li, and R. Wang, "Recent Results of 
 
 **P. Gao**, M. Wang, and J. H. Chow, "Matrix Completion with Columns in Union and Sums of Subspaces." Proc. of IEEE Global Conference on Signal and Information Processing (GlobalSIP), December 2015.
 
-M. Wang, J. H. Chow, **P. Gao**, X. T. Jiang, Y. Xia, S. G. Ghiocel, B. Fardanesh, G. Stefopoulos, Y. Kokai, N. Saito, and M. P. Razanousky, "A Low-Rank Matrix Approach for the Analysis of Large Amounts of Power System Synchrophasor Data." Proc. of Hawaii International Conference on System Sciences <span class="badge-highlight">Runner-up for Best Paper in Electric Energy Systems Track</span>, January 2015.
+M. Wang, J. H. Chow, **P. Gao**, X. T. Jiang, Y. Xia, S. G. Ghiocel, B. Fardanesh, G. Stefopoulos, Y. Kokai, N. Saito, and M. P. Razanousky, "A Low-Rank Matrix Approach for the Analysis of Large Amounts of Power System Synchrophasor Data." Proc. of Hawaii International Conference on System Sciences, January 2015. <span class="badge-highlight">Runner-up for Best Paper in Electric Energy Systems Track</span>
 
 M. Wang, **P. Gao**, S. G. Ghiocel, J. H. Chow, B. Fardanesh, G. Stefopoulos, and M. P. Razanousky, "Identification of "Unobservable" Cyber Data Attacks on Power Grids." Proc. of IEEE SmartGridComm, November 2014.
 
-**P. Gao**, M. Wang, S. G. Ghiocel, and J. H. Chow, "Modeless Reconstruction of Missing Synchrophasor Measurements." Proc. of IEEE Power & Energy Society General Meeting <span class="badge-highlight">Best Conference Papers on Power System Analysis and Modeling</span>, July 2014.
+**P. Gao**, M. Wang, S. G. Ghiocel, and J. H. Chow, "Modeless Reconstruction of Missing Synchrophasor Measurements." Proc. of IEEE Power & Energy Society General Meeting, July 2014. <span class="badge-highlight">Best Conference Papers on Power System Analysis and Modeling</span>
 
 </div>
 
