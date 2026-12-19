@@ -293,29 +293,6 @@ a.link-pill {
   }
 }
 
-/* Research interest chips (About page) */
-
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.9em 0 1.4em;
-  padding: 0;
-  list-style: none;
-
-  li {
-    margin: 0;
-    padding: 0.22em 0.8em;
-    border: 1px solid var(--accent-border);
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--global-text-color);
-    font-size: 0.82rem;
-    font-weight: 600;
-    line-height: 1.55;
-  }
-}
-
 /* --------------------------------------------------------------------------
    Callout (e.g. Prospective Research Interns)
    -------------------------------------------------------------------------- */

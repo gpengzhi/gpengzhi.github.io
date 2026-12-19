@@ -15,20 +15,8 @@ redirect_from:
 
 <p class="hero__lede" markdown="span">I am an older version of the guy on the left and currently a Research Engineer working on AI Agents at [Xiaomi](https://www.mi.com/). I was a Staff Research Engineer at [Baidu NLP](https://nlp.baidu.com/) and a Data Scientist at Petuum, an AI startup founded by [Prof. Eric Xing](https://www.cs.cmu.edu/~epxing/). I received my Ph.D. in Electrical Engineering from the Department of Electrical, Computer, and Systems Engineering at [Rensselaer Polytechnic Institute (RPI)](http://rpi.edu/), under the supervision of [Prof. Meng Wang](https://ecse.rpi.edu/~wang/). I received my M.S. in Electrical Engineering from [University of Pennsylvania (Penn)](http://www.upenn.edu/) and my B.S. (with honors) in Electronic and Information Engineering from [Xidian University](https://en.xidian.edu.cn/). My current research interests include Generative AI and LLM/VLM-based Agents.</p>
 
-<ul class="chip-list" aria-label="Research interests">
-  <li>Generative AI</li>
-  <li>LLM &amp; VLM Agents</li>
-  <li>GUI Agents</li>
-  <li>World Models</li>
-  <li>Multilingual Machine Translation</li>
-</ul>
-
 <div class="hero__actions">
-  <a class="btn-pill btn-pill--primary" href="/publications/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Publications</a>
-  <a class="btn-pill" href="https://scholar.google.com/citations?user=r-eKI0oAAAAJ&amp;hl=en"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
-  <a class="btn-pill" href="https://github.com/gpengzhi"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-  <a class="btn-pill" href="https://www.linkedin.com/in/pengzhi-gao"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
-  <a class="btn-pill" href="/resume/"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>CV</a>
+  <a class="btn-pill btn-pill--primary" href="/resume/"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>CV</a>
 </div>
 
 <div class="callout" markdown="1">
