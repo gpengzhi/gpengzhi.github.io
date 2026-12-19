@@ -132,30 +132,18 @@ html[data-theme="dark"] .badge-highlight {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
-  /* On the home page the role line is the first thing in the main column,
-     so it inherits the short accent bar that the page title carries elsewhere. */
-  &::before {
-    content: "";
-    display: block;
-    width: 2.75rem;
-    height: 3px;
-    margin-bottom: 1.05rem;
-    border-radius: 999px;
-    background: var(--accent);
-  }
-
   a {
     color: var(--accent);
   }
 }
 
 .page__content .hero__lede {
-  font-size: 1.1rem;
+  font-size: 1.06rem;
   line-height: 1.7;
 }
 
-/* On the home page the masthead already shows the name and the hero opens with
-   the role, so the sidebar keeps only the portrait and the quick links. */
+/* On the home page the hero already shows the name and the role, so the sidebar
+   keeps only the portrait and the quick links (other pages keep the full card). */
 
 .home .sidebar .author__content {
   display: none;
