@@ -2,6 +2,7 @@
 permalink: /miscellaneous/
 layout: archive
 title: "Miscellaneous"
+description: "Miscellaneous — travel map, academic deadlines, and ping pong."
 author_profile: true
 ---
 

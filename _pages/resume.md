@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Resume"
+description: "Resume of Pengzhi Gao — education, work experience, mentored research interns, and professional service."
 permalink: /resume/
 author_profile: true
 ---

@@ -147,9 +147,12 @@ og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
+  type                   : Person # Person or Organization (defaults to Person)
+  name                   : "Pengzhi Gao" # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - https://scholar.google.com/citations?user=r-eKI0oAAAAJ&hl=en
+    - https://github.com/gpengzhi
+    - https://www.linkedin.com/in/pengzhi-gao
 
 
 # Analytics
@@ -191,6 +194,37 @@ exclude:
   - README
   - tmp
   - vendor
+  # Template leftovers not part of the site
+  - markdown_generator
+  - scripts
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - assets/js/collapse.js
+  - assets/css/collapse.css
+  # Unused legacy images (kept in repo, not published)
+  - images/themes
+  - images/500x300.png
+  - images/bio-photo.jpg
+  - images/bio-photo-2.jpg
+  - images/editing-talk.png
+  - images/US_States.png
+  - images/dynet_logo_bg.png
+  - images/GazeCapture.png
+  - images/OLAP.png
+  - images/RNN.png
+  - images/Watson.png
+  - images/style_transfer_1.png
+  - images/style_transfer_2.png
+  - images/world_models_banner.png
+  # LaTeX build artifacts and fonts (needed locally to compile resumes, not for the web)
+  - files/resume_en/resume_en.aux
+  - files/resume_en/resume_en.log
+  - files/resume_en/resume_en.out
+  - files/resume_cn/resume-zh_CN.aux
+  - files/resume_cn/resume-zh_CN.log
+  - files/resume_cn/fonts
 keep_files:
   - .git
   - .svn

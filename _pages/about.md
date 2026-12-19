@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: "About"
-excerpt: "About"
+description: "Pengzhi Gao is a Research Engineer at Xiaomi working on AI agents, including GUI agents, world models, and multilingual machine translation."
 author_profile: true
 redirect_from: 
   - /about/
@@ -28,7 +28,7 @@ I am an older version of the guy on the left and currently a Research Engineer w
     <li>🎉 <strong>Sep 2026</strong> — One paper accepted to NeurIPS 2026.</li>
     <li>🎉 <strong>Aug 2026</strong> — Two papers accepted to EMNLP 2026.</li>
     <li>🚀 <strong>Aug 2026</strong> — Released <a href="https://huggingface.co/collections/xiaomi-research/milmmt-46">MiLMMT-46-v1.0</a>, our MT models via reference-free RL.</li>
-    <li>🚀 <strong>Jul 2026</strong> — Released <a href="https://seerray-lab.github.io/Xiaomi-GUI-0/">Xiaomi-GUI-0</a>, our GUI agent for real mobile environments.</li>
+    <li>🚀 <strong>Jul 2026</strong> — Released <a href="https://seerray-lab.github.io/Xiaomi-GUI/">Xiaomi-GUI-0</a>, our GUI agent for real mobile environments.</li>
     <li>🎉 <strong>May 2026</strong> — Two papers accepted to ICML 2026.</li>
     <li>🎉 <strong>Apr 2026</strong> — Three papers accepted to ACL 2026 Findings.</li>
     <li>🚀 <strong>Apr 2026</strong> — Released our curated list <a href="https://github.com/Darwin-Agent/awesome-world-models-for-digital-agents">Awesome World Models for Digital Agents</a>.</li>
