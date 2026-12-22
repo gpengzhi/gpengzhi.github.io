@@ -78,26 +78,32 @@ $(document).ready(function () {
     }
   });
 
-  // Relative countdown labels for conference deadline rows
-  $(".deadline-left[data-deadline]").each(function () {
-    const deadline = new Date($(this).attr("data-deadline"));
-    if (isNaN(deadline.getTime())) return;
-    const diff = deadline.getTime() - Date.now();
-    let label;
-    if (diff <= 0) {
-      label = "passed";
-    } else {
-      const hours = Math.round(diff / 36e5);
-      if (hours < 24) {
-        label = `in ${Math.max(1, hours)}h`;
-      } else {
-        const days = Math.floor(hours / 24);
-        label = `in ${days} day${days === 1 ? "" : "s"}`;
-      }
-      if (diff <= 7 * 864e5) $(this).addClass("is-soon");
-    }
-    $(this).text(label);
-  });
+  // Live countdown labels for conference deadline rows
+  const $deadlines = $(".deadline-left[data-deadline]");
+  if ($deadlines.length) {
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const updateDeadlines = () => {
+      $deadlines.each(function () {
+        const deadline = new Date($(this).attr("data-deadline"));
+        if (isNaN(deadline.getTime())) return;
+        const diff = deadline.getTime() - Date.now();
+        if (diff <= 0) {
+          $(this).text("passed").removeClass("is-soon");
+          return;
+        }
+        const total = Math.floor(diff / 1000);
+        const days = Math.floor(total / 86400);
+        const hours = Math.floor((total % 86400) / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const seconds = total % 60;
+        $(this)
+          .text(`${days}d ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`)
+          .toggleClass("is-soon", diff <= 7 * 864e5);
+      });
+    };
+    updateDeadlines();
+    setInterval(updateDeadlines, 1000);
+  }
 
   // Init smooth scroll, this needs to be slightly more than then fixed masthead height
   $("a").smoothScroll({

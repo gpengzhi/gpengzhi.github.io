@@ -541,10 +541,12 @@ a.link-pill {
 }
 
 .deadline-left {
+  min-width: 13ch;
   color: var(--global-text-color-light);
   font-size: 0.78rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
 
   &.is-soon {
