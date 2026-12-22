@@ -460,6 +460,99 @@ a.link-pill {
 }
 
 /* --------------------------------------------------------------------------
+   Conference deadlines (Miscellaneous page)
+   -------------------------------------------------------------------------- */
+
+.deadline-source {
+  margin: 0.2em 0 0.5em;
+  color: var(--global-text-color-light);
+  font-size: 0.82rem;
+}
+
+.deadline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+.deadline-item {
+  display: grid;
+  grid-template-columns: 7.4em minmax(0, 1fr) auto;
+  gap: 0.2em 1em;
+  align-items: baseline;
+  padding: 0.62em 0;
+  border-bottom: 1px dashed var(--global-border-color);
+  line-height: 1.5;
+
+  &:first-child {
+    padding-top: 0.15em;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1em 0.75em;
+
+    .deadline-date {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.5em;
+    }
+  }
+}
+
+.deadline-date {
+  display: flex;
+  flex-direction: column;
+  color: var(--global-text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  .deadline-time {
+    color: var(--global-text-color-light);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+}
+
+.deadline-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deadline-title {
+  font-weight: 600;
+}
+
+.deadline-desc {
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.deadline-left {
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &.is-soon {
+    color: var(--accent);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Contact list (About page)
    -------------------------------------------------------------------------- */
 

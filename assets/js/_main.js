@@ -78,6 +78,27 @@ $(document).ready(function () {
     }
   });
 
+  // Relative countdown labels for conference deadline rows
+  $(".deadline-left[data-deadline]").each(function () {
+    const deadline = new Date($(this).attr("data-deadline"));
+    if (isNaN(deadline.getTime())) return;
+    const diff = deadline.getTime() - Date.now();
+    let label;
+    if (diff <= 0) {
+      label = "passed";
+    } else {
+      const hours = Math.round(diff / 36e5);
+      if (hours < 24) {
+        label = `in ${Math.max(1, hours)}h`;
+      } else {
+        const days = Math.floor(hours / 24);
+        label = `in ${days} day${days === 1 ? "" : "s"}`;
+      }
+      if (diff <= 7 * 864e5) $(this).addClass("is-soon");
+    }
+    $(this).text(label);
+  });
+
   // Init smooth scroll, this needs to be slightly more than then fixed masthead height
   $("a").smoothScroll({
     offset: -scssMastheadHeight,

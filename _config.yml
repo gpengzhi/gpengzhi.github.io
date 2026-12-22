@@ -9,7 +9,7 @@ url                      : https://gpengzhi.github.io
 baseurl                  : ""
 repository               : "gpengzhi/gpengzhi.github.io"
 # Bump this string whenever main.css or main.min.js change (used as a cache-busting query string)
-asset_version            : "7"
+asset_version            : "8"
 
 # Sidebar author profile
 author:
@@ -48,6 +48,7 @@ exclude:
   - package-lock.json
   - assets/js/_main.js
   - assets/js/plugins
+  - scripts
   # Resume sources, LaTeX helper files and fonts (needed locally to compile resumes)
   - files/resume_en/resume_en.tex
   - files/resume_en/resume_en.aux

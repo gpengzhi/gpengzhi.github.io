@@ -1,0 +1,164 @@
+{
+  "source": "http://aideadlines.org/?sub=ML,NLP,SP,CV",
+  "subjects": [
+    "ML",
+    "NLP",
+    "SP",
+    "CV"
+  ],
+  "updated": "2026-12-22T03:00:18Z",
+  "deadlines": [
+    {
+      "id": "icwm27",
+      "title": "ICWM 2027",
+      "description": "International Conference on World Models",
+      "conference_date": "May 23–26, 2027.",
+      "subjects": [
+        "CV",
+        "ML"
+      ],
+      "website": "https://icwm.cc",
+      "detail_url": "http://aideadlines.org/conference?id=icwm27",
+      "deadline_utc": "2026-12-23T11:59:59Z"
+    },
+    {
+      "id": "coling27_2",
+      "title": "COLING 2027",
+      "description": "International Conference on Computational Linguistics",
+      "conference_date": "May 9-14 (in-person) and 6-7 (virtual), 2027.",
+      "subjects": [
+        "NLP"
+      ],
+      "website": "https://2027.coling-iccl.org/",
+      "detail_url": "http://aideadlines.org/conference?id=coling27_2",
+      "deadline_utc": "2026-12-24T11:59:59Z"
+    },
+    {
+      "id": "naacl27_2",
+      "title": "NAACL 2027",
+      "description": "The Annual Conference of the North American Chapter of the Association for Computational Linguistics",
+      "conference_date": "June 1-5, 2027.",
+      "subjects": [
+        "NLP",
+        "SP"
+      ],
+      "website": "https://2027.naacl.org/",
+      "detail_url": "http://aideadlines.org/conference?id=naacl27_2",
+      "deadline_utc": "2026-12-24T11:59:59Z"
+    },
+    {
+      "id": "acl27",
+      "title": "ACL 2027",
+      "description": "Annual Meeting of the Association for Computational Linguistics",
+      "conference_date": "August 20-22, 2027.",
+      "subjects": [
+        "NLP"
+      ],
+      "website": "https://2027.aclweb.org/",
+      "detail_url": "http://aideadlines.org/conference?id=acl27",
+      "deadline_utc": "2027-01-05T11:59:59Z"
+    },
+    {
+      "id": "ijcai27",
+      "title": "IJCAI 2027",
+      "description": "International Joint Conference on Artificial Intelligence",
+      "conference_date": "August 7-13, 2027.",
+      "subjects": [
+        "CV",
+        "ML",
+        "NLP",
+        "SP"
+      ],
+      "website": "https://2027.ijcai.org/",
+      "detail_url": "http://aideadlines.org/conference?id=ijcai27",
+      "deadline_utc": "2027-01-12T11:59:59Z"
+    },
+    {
+      "id": "icml27",
+      "title": "ICML 2027",
+      "description": "International Conference on Machine Learning",
+      "conference_date": "August 2-4, 2027.",
+      "subjects": [
+        "ML"
+      ],
+      "website": "https://icml.cc/Conferences/2027",
+      "detail_url": "http://aideadlines.org/conference?id=icml27",
+      "deadline_utc": "2027-01-23T11:59:59Z"
+    },
+    {
+      "id": "siggraph27",
+      "title": "ACM SIGGRAPH 2027",
+      "description": "ACM SIGGRAPH Annual Conference",
+      "conference_date": "August 8-12, 2027.",
+      "subjects": [
+        "CV"
+      ],
+      "website": "https://s2027.siggraph.org/",
+      "detail_url": "http://aideadlines.org/conference?id=siggraph27",
+      "deadline_utc": "2027-01-28T22:00:00Z"
+    },
+    {
+      "id": "colt27",
+      "title": "COLT 2027",
+      "description": "Annual Conference on Learning Theory",
+      "conference_date": "June 28-July 2, 2027.",
+      "subjects": [
+        "ML"
+      ],
+      "website": "https://learningtheory.org/colt2027/",
+      "detail_url": "http://aideadlines.org/conference?id=colt27",
+      "deadline_utc": "2027-01-30T11:59:59Z"
+    },
+    {
+      "id": "icmr27",
+      "title": "ICMR 2027",
+      "description": "ACM SIGMM International Conference on Multimedia Retrieval",
+      "conference_date": "June 7-10, 2027.",
+      "subjects": [
+        "CV"
+      ],
+      "website": "https://www.icmr2027.org/",
+      "detail_url": "http://aideadlines.org/conference?id=icmr27",
+      "deadline_utc": "2027-02-01T11:59:59Z"
+    },
+    {
+      "id": "interspeech27",
+      "title": "InterSpeech 2027",
+      "description": "Conference of the International Speech Communication Association",
+      "conference_date": "August 29-September 2, 2027.",
+      "subjects": [
+        "SP"
+      ],
+      "website": "https://interspeech2027.org/",
+      "detail_url": "http://aideadlines.org/conference?id=interspeech27",
+      "deadline_utc": "2027-02-10T11:59:59Z"
+    },
+    {
+      "id": "icip27",
+      "title": "ICIP 2027",
+      "description": "The IEEE International Conference on Image Processing",
+      "conference_date": "November 29-December 3, 2027.",
+      "subjects": [
+        "CV"
+      ],
+      "website": "https://2027.ieeeicip.org/",
+      "detail_url": "http://aideadlines.org/conference?id=icip27",
+      "deadline_utc": "2027-04-01T11:59:59Z"
+    },
+    {
+      "id": "ecai27",
+      "title": "ECAI 2027",
+      "description": "European Conference on Artificial Intelligence",
+      "conference_date": "October 4-7, 2027.",
+      "subjects": [
+        "CV",
+        "ML",
+        "NLP",
+        "SP"
+      ],
+      "website": "https://ecai2027.org/",
+      "detail_url": "http://aideadlines.org/conference?id=ecai27",
+      "deadline_utc": "2027-04-15T11:59:59Z"
+    }
+  ]
+}
