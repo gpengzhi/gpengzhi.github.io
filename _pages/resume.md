@@ -108,7 +108,7 @@ author_profile: true
   <div class="service-label">Area Chair</div>
   <div class="service-items">
     <ul class="tag-list">
-      <li><span class="tag" title="The Association for Computational Linguistics Rolling Review">ACL ARR</span></li>
+      <li><span class="tag" title="ACL Rolling Review">ARR</span></li>
     </ul>
   </div>
 </div>
@@ -135,11 +135,11 @@ author_profile: true
   <div class="service-items">
     <ul class="tag-list">
       <li><span class="tag" title="The Conference on Uncertainty in Artificial Intelligence">UAI</span></li>
-      <li><span class="tag" title="The Annual AAAI Conference on Artificial Intelligence">AAAI</span></li>
+      <li><span class="tag" title="AAAI Conference on Artificial Intelligence">AAAI</span></li>
       <li><span class="tag" title="The Conference on Neural Information Processing Systems">NeurIPS</span></li>
       <li><span class="tag" title="The International Conference on Learning Representations">ICLR</span></li>
       <li><span class="tag" title="The International Conference on Machine Learning">ICML</span></li>
-      <li><span class="tag" title="The Association for Computational Linguistics Rolling Review">ACL ARR</span></li>
+      <li><span class="tag" title="ACL Rolling Review">ARR</span></li>
       <li><span class="tag" title="The Annual Meeting of the Association for Computational Linguistics">ACL</span></li>
       <li><span class="tag" title="The Conference on Empirical Methods in Natural Language Processing">EMNLP</span></li>
       <li><span class="tag" title="The Annual Conference of the North American Chapter of the Association for Computational Linguistics">NAACL</span></li>
@@ -156,7 +156,7 @@ author_profile: true
       <li><span class="tag" title="British Machine Vision Conference">BMVC</span></li>
       <li><span class="tag" title="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">SmartGridComm</span></li>
       <li><span class="tag" title="American Control Conference">ACC</span></li>
-      <li><span class="tag" title="Intelligent System Applications to Power Systems Conference">ISAP</span></li>
+      <li><span class="tag" title="International Conference on Intelligent System Applications to Power Systems">ISAP</span></li>
       <li><span class="tag" title="International Conference on Intelligent Multilingual Information Processing">IMLIP</span></li>
     </ul>
   </div>
