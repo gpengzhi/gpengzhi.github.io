@@ -857,6 +857,7 @@ a.link-pill {
 }
 
 .tag {
+  position: relative;
   display: inline-block;
   padding: 0.18em 0.62em;
   border: 1px solid var(--global-border-color);
@@ -874,6 +875,37 @@ a.link-pill {
     border-color: var(--accent-border);
     background: var(--accent-soft);
     color: var(--global-link-color);
+  }
+
+  &[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5em);
+    z-index: 30;
+    width: max-content;
+    max-width: min(18rem, 70vw);
+    padding: 0.42em 0.65em;
+    border-radius: 6px;
+    background: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 0.25em);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  }
+
+  &[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
   }
 }
 

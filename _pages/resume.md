@@ -108,7 +108,7 @@ author_profile: true
   <div class="service-label">Area Chair</div>
   <div class="service-items">
     <ul class="tag-list">
-      <li><span class="tag" title="ACL Rolling Review">ARR</span></li>
+      <li><span class="tag" data-tooltip="ACL Rolling Review">ARR<span class="visually-hidden"> — ACL Rolling Review</span></span></li>
     </ul>
   </div>
 </div>
@@ -117,15 +117,15 @@ author_profile: true
   <div class="service-label">Journal Reviewer</div>
   <div class="service-items">
     <ul class="tag-list">
-      <li><span class="tag" title="IEEE Transactions on Signal Processing">IEEE TSP</span></li>
-      <li><span class="tag" title="IEEE Transactions on Audio, Speech and Language Processing">IEEE TASLP</span></li>
-      <li><span class="tag" title="IEEE Transactions on Smart Grid">IEEE TSG</span></li>
-      <li><span class="tag" title="IEEE Transactions on Automatic Control">IEEE TAC</span></li>
-      <li><span class="tag" title="IEEE Transactions on Power Delivery">IEEE TPWRD</span></li>
-      <li><span class="tag" title="IEEE/ACM Transactions on Networking">IEEE/ACM ToN</span></li>
-      <li><span class="tag" title="IEEE Signal Processing Letters">IEEE SPL</span></li>
-      <li><span class="tag" title="Annals of Mathematics and Artificial Intelligence">AMAI</span></li>
-      <li><span class="tag" title="Journal of Data-centric Machine Learning Research">DMLR</span></li>
+      <li><span class="tag" data-tooltip="IEEE Transactions on Signal Processing">IEEE TSP<span class="visually-hidden"> — IEEE Transactions on Signal Processing</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE Transactions on Audio, Speech and Language Processing">IEEE TASLP<span class="visually-hidden"> — IEEE Transactions on Audio, Speech and Language Processing</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE Transactions on Smart Grid">IEEE TSG<span class="visually-hidden"> — IEEE Transactions on Smart Grid</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE Transactions on Automatic Control">IEEE TAC<span class="visually-hidden"> — IEEE Transactions on Automatic Control</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE Transactions on Power Delivery">IEEE TPWRD<span class="visually-hidden"> — IEEE Transactions on Power Delivery</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE/ACM Transactions on Networking">IEEE/ACM ToN<span class="visually-hidden"> — IEEE/ACM Transactions on Networking</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE Signal Processing Letters">IEEE SPL<span class="visually-hidden"> — IEEE Signal Processing Letters</span></span></li>
+      <li><span class="tag" data-tooltip="Annals of Mathematics and Artificial Intelligence">AMAI<span class="visually-hidden"> — Annals of Mathematics and Artificial Intelligence</span></span></li>
+      <li><span class="tag" data-tooltip="Journal of Data-centric Machine Learning Research">DMLR<span class="visually-hidden"> — Journal of Data-centric Machine Learning Research</span></span></li>
     </ul>
   </div>
 </div>
@@ -134,30 +134,30 @@ author_profile: true
   <div class="service-label">Program Committee / Conference Reviewer</div>
   <div class="service-items">
     <ul class="tag-list">
-      <li><span class="tag" title="The Conference on Uncertainty in Artificial Intelligence">UAI</span></li>
-      <li><span class="tag" title="AAAI Conference on Artificial Intelligence">AAAI</span></li>
-      <li><span class="tag" title="The Conference on Neural Information Processing Systems">NeurIPS</span></li>
-      <li><span class="tag" title="The International Conference on Learning Representations">ICLR</span></li>
-      <li><span class="tag" title="The International Conference on Machine Learning">ICML</span></li>
-      <li><span class="tag" title="ACL Rolling Review">ARR</span></li>
-      <li><span class="tag" title="The Annual Meeting of the Association for Computational Linguistics">ACL</span></li>
-      <li><span class="tag" title="The Conference on Empirical Methods in Natural Language Processing">EMNLP</span></li>
-      <li><span class="tag" title="The Annual Conference of the North American Chapter of the Association for Computational Linguistics">NAACL</span></li>
-      <li><span class="tag" title="The Conference of the European Chapter of the Association for Computational Linguistics">EACL</span></li>
-      <li><span class="tag" title="The International Conference on Computational Linguistics">COLING</span></li>
-      <li><span class="tag" title="The Conference on Language Modeling">COLM</span></li>
-      <li><span class="tag" title="The China National Conference on Computational Linguistics">CCL</span></li>
-      <li><span class="tag" title="The CCF International Conference on Natural Language Processing and Chinese Computing">NLPCC</span></li>
-      <li><span class="tag" title="SIAM International Conference on Data Mining">SDM</span></li>
-      <li><span class="tag" title="The ACM SIGKDD Conference on Knowledge Discovery and Data Mining">KDD</span></li>
-      <li><span class="tag" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition">CVPR</span></li>
-      <li><span class="tag" title="IEEE/CVF International Conference on Computer Vision">ICCV</span></li>
-      <li><span class="tag" title="The European Conference on Computer Vision">ECCV</span></li>
-      <li><span class="tag" title="British Machine Vision Conference">BMVC</span></li>
-      <li><span class="tag" title="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">SmartGridComm</span></li>
-      <li><span class="tag" title="American Control Conference">ACC</span></li>
-      <li><span class="tag" title="International Conference on Intelligent System Applications to Power Systems">ISAP</span></li>
-      <li><span class="tag" title="International Conference on Intelligent Multilingual Information Processing">IMLIP</span></li>
+      <li><span class="tag" data-tooltip="The Conference on Uncertainty in Artificial Intelligence">UAI<span class="visually-hidden"> — The Conference on Uncertainty in Artificial Intelligence</span></span></li>
+      <li><span class="tag" data-tooltip="AAAI Conference on Artificial Intelligence">AAAI<span class="visually-hidden"> — AAAI Conference on Artificial Intelligence</span></span></li>
+      <li><span class="tag" data-tooltip="The Conference on Neural Information Processing Systems">NeurIPS<span class="visually-hidden"> — The Conference on Neural Information Processing Systems</span></span></li>
+      <li><span class="tag" data-tooltip="The International Conference on Learning Representations">ICLR<span class="visually-hidden"> — The International Conference on Learning Representations</span></span></li>
+      <li><span class="tag" data-tooltip="The International Conference on Machine Learning">ICML<span class="visually-hidden"> — The International Conference on Machine Learning</span></span></li>
+      <li><span class="tag" data-tooltip="ACL Rolling Review">ARR<span class="visually-hidden"> — ACL Rolling Review</span></span></li>
+      <li><span class="tag" data-tooltip="The Annual Meeting of the Association for Computational Linguistics">ACL<span class="visually-hidden"> — The Annual Meeting of the Association for Computational Linguistics</span></span></li>
+      <li><span class="tag" data-tooltip="The Conference on Empirical Methods in Natural Language Processing">EMNLP<span class="visually-hidden"> — The Conference on Empirical Methods in Natural Language Processing</span></span></li>
+      <li><span class="tag" data-tooltip="The Annual Conference of the North American Chapter of the Association for Computational Linguistics">NAACL<span class="visually-hidden"> — The Annual Conference of the North American Chapter of the Association for Computational Linguistics</span></span></li>
+      <li><span class="tag" data-tooltip="The Conference of the European Chapter of the Association for Computational Linguistics">EACL<span class="visually-hidden"> — The Conference of the European Chapter of the Association for Computational Linguistics</span></span></li>
+      <li><span class="tag" data-tooltip="The International Conference on Computational Linguistics">COLING<span class="visually-hidden"> — The International Conference on Computational Linguistics</span></span></li>
+      <li><span class="tag" data-tooltip="The Conference on Language Modeling">COLM<span class="visually-hidden"> — The Conference on Language Modeling</span></span></li>
+      <li><span class="tag" data-tooltip="The China National Conference on Computational Linguistics">CCL<span class="visually-hidden"> — The China National Conference on Computational Linguistics</span></span></li>
+      <li><span class="tag" data-tooltip="The CCF International Conference on Natural Language Processing and Chinese Computing">NLPCC<span class="visually-hidden"> — The CCF International Conference on Natural Language Processing and Chinese Computing</span></span></li>
+      <li><span class="tag" data-tooltip="SIAM International Conference on Data Mining">SDM<span class="visually-hidden"> — SIAM International Conference on Data Mining</span></span></li>
+      <li><span class="tag" data-tooltip="The ACM SIGKDD Conference on Knowledge Discovery and Data Mining">KDD<span class="visually-hidden"> — The ACM SIGKDD Conference on Knowledge Discovery and Data Mining</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE/CVF Conference on Computer Vision and Pattern Recognition">CVPR<span class="visually-hidden"> — IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE/CVF International Conference on Computer Vision">ICCV<span class="visually-hidden"> — IEEE/CVF International Conference on Computer Vision</span></span></li>
+      <li><span class="tag" data-tooltip="The European Conference on Computer Vision">ECCV<span class="visually-hidden"> — The European Conference on Computer Vision</span></span></li>
+      <li><span class="tag" data-tooltip="British Machine Vision Conference">BMVC<span class="visually-hidden"> — British Machine Vision Conference</span></span></li>
+      <li><span class="tag" data-tooltip="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">SmartGridComm<span class="visually-hidden"> — IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids</span></span></li>
+      <li><span class="tag" data-tooltip="American Control Conference">ACC<span class="visually-hidden"> — American Control Conference</span></span></li>
+      <li><span class="tag" data-tooltip="International Conference on Intelligent System Applications to Power Systems">ISAP<span class="visually-hidden"> — International Conference on Intelligent System Applications to Power Systems</span></span></li>
+      <li><span class="tag" data-tooltip="International Conference on Intelligent Multilingual Information Processing">IMLIP<span class="visually-hidden"> — International Conference on Intelligent Multilingual Information Processing</span></span></li>
     </ul>
   </div>
 </div>
