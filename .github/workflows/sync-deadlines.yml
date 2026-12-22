@@ -19,7 +19,7 @@ jobs:
 
       - name: Commit updated deadlines
         run: |
-          if git diff --quiet -- _data/deadlines.json; then
+          if [ -z "$(git status --porcelain -- _data/deadlines.json)" ]; then
             echo "No deadline changes."
             exit 0
           fi

@@ -10,7 +10,7 @@ author_profile: true
 
 {% assign deadline_data = site.data.deadlines %}
 {% if deadline_data and deadline_data.deadlines and deadline_data.deadlines.size > 0 %}
-<p class="deadline-source">Upcoming ML, NLP, Speech &amp; Vision deadlines · synced from <a href="{{ deadline_data.source }}">AI Deadlines</a></p>
+<p class="deadline-source">Upcoming ML, NLP, Speech &amp; Vision deadlines · synced from <a href="{{ deadline_data.source | escape }}">AI Deadlines</a></p>
 <ol class="deadline-list">
   {% for d in deadline_data.deadlines %}
   {% assign deadline_url = d.website | default: d.detail_url %}
@@ -20,7 +20,7 @@ author_profile: true
       <span class="deadline-time">{{ d.deadline_utc | date: "%H:%M UTC" }}</span>
     </span>
     <span class="deadline-info">
-      <span class="deadline-title"><a href="{{ deadline_url }}" target="_blank" rel="noopener">{{ d.title | escape }}</a></span>
+      <span class="deadline-title">{% if deadline_url != "" %}<a href="{{ deadline_url | escape }}" target="_blank" rel="noopener">{{ d.title | escape }}</a>{% else %}{{ d.title | escape }}{% endif %}</span>
       <span class="deadline-desc">{{ d.description | escape }}</span>
     </span>
     <span class="deadline-left" data-deadline="{{ d.deadline_utc }}"></span>

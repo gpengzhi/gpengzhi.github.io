@@ -17,7 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SOURCE_URL = "http://aideadlines.org/?sub=ML,NLP,SP,CV"
-SUBJECTS = {"ML", "NLP", "SP", "CV"}
+SUBJECT_ORDER = ["ML", "NLP", "SP", "CV"]
+SUBJECTS = set(SUBJECT_ORDER)
 OUTPUT = Path(__file__).resolve().parent.parent / "_data" / "deadlines.json"
 USER_AGENT = "gpengzhi.github.io-deadline-sync/1.0"
 
@@ -41,7 +42,13 @@ def strip_tags(text: str) -> str:
 
 
 def clean(text: str) -> str:
-    return re.sub(r"\s+", " ", strip_tags(text)).strip()
+    text = strip_tags(text).replace("\u200b", "").replace("\ufeff", "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def safe_http_url(url: str) -> str:
+    url = html.unescape(url).strip()
+    return url if url.startswith(("http://", "https://")) else ""
 
 
 def parse_utc_offset(tz: str) -> timedelta:
@@ -82,9 +89,13 @@ def parse_conferences(page: str) -> dict[str, dict]:
             "description": clean(description.group(1)) if description else "",
             "conference_date": clean(conf_date.group(1)) if conf_date else "",
             "subjects": subjects,
-            "website": html.unescape(website.group(1)) if website else "",
+            "website": safe_http_url(website.group(1)) if website else "",
             "detail_url": (
-                urllib.parse.urljoin("http://aideadlines.org/", html.unescape(detail.group(1)))
+                safe_http_url(
+                    urllib.parse.urljoin(
+                        "http://aideadlines.org/", html.unescape(detail.group(1))
+                    )
+                )
                 if detail
                 else ""
             ),
@@ -145,13 +156,18 @@ def main() -> int:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             previous = None
-    if previous and previous.get("deadlines") == upcoming:
+    if (
+        previous
+        and previous.get("source") == SOURCE_URL
+        and previous.get("subjects") == SUBJECT_ORDER
+        and previous.get("deadlines") == upcoming
+    ):
         print(f"No changes ({len(upcoming)} upcoming deadlines).")
         return 0
 
     payload = {
         "source": SOURCE_URL,
-        "subjects": [s for s in ("ML", "NLP", "SP", "CV")],
+        "subjects": SUBJECT_ORDER,
         "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "deadlines": upcoming,
     }
