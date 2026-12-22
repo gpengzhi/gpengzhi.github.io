@@ -387,9 +387,12 @@ a.link-pill {
 }
 
 .news-more {
+  display: flex;
+  flex-direction: column;
   margin-top: 0.5em;
 
   > summary {
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 0.45em;
@@ -426,6 +429,13 @@ a.link-pill {
     }
   }
 
+  /* When expanded, place the toggle below the older-news list so "Hide"
+     sits at the bottom of all news instead of splitting the timeline. */
+  &[open] > summary {
+    order: 2;
+    margin-top: 0.6em;
+  }
+
   &[open] > summary::after {
     margin-top: 0.15em;
     transform: rotate(-135deg);
@@ -444,7 +454,8 @@ a.link-pill {
   }
 
   .news-list {
-    margin-top: 0.6em;
+    order: 1;
+    margin-top: 0;
   }
 }
 
