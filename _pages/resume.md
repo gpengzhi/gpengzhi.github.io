@@ -156,7 +156,6 @@ author_profile: true
       <li><span class="tag" data-tooltip="British Machine Vision Conference">BMVC<span class="visually-hidden"> — British Machine Vision Conference</span></span></li>
       <li><span class="tag" data-tooltip="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">SmartGridComm<span class="visually-hidden"> — IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids</span></span></li>
       <li><span class="tag" data-tooltip="American Control Conference">ACC<span class="visually-hidden"> — American Control Conference</span></span></li>
-      <li><span class="tag" data-tooltip="International Conference on Intelligent System Applications to Power Systems">ISAP<span class="visually-hidden"> — International Conference on Intelligent System Applications to Power Systems</span></span></li>
       <li><span class="tag" data-tooltip="International Conference on Intelligent Multilingual Information Processing">IMLIP<span class="visually-hidden"> — International Conference on Intelligent Multilingual Information Processing</span></span></li>
     </ul>
   </div>
