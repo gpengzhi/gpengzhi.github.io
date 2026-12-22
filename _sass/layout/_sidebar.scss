@@ -334,8 +334,7 @@
     margin-right: 0;
   }
 
-  .fa,
-  .ai {
+  i {
     width: 1.35em;
     text-align: center;
     color: var(--global-text-color-light);
@@ -358,8 +357,7 @@
       background: var(--surface-1);
       text-decoration: none;
 
-      .fa,
-      .ai {
+      i {
         color: var(--global-link-color);
       }
     }
@@ -367,5 +365,11 @@
 
   .author__desktop {
     padding: 0.32em 0.5em;
+
+    @media screen and (min-width: 1024px) {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
   }
 }
