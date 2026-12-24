@@ -6,21 +6,8 @@
     "SP",
     "CV"
   ],
-  "updated": "2026-12-22T03:00:18Z",
+  "updated": "2026-12-24T08:07:02Z",
   "deadlines": [
-    {
-      "id": "icwm27",
-      "title": "ICWM 2027",
-      "description": "International Conference on World Models",
-      "conference_date": "May 23–26, 2027.",
-      "subjects": [
-        "CV",
-        "ML"
-      ],
-      "website": "https://icwm.cc",
-      "detail_url": "http://aideadlines.org/conference?id=icwm27",
-      "deadline_utc": "2026-12-23T11:59:59Z"
-    },
     {
       "id": "coling27_2",
       "title": "COLING 2027",
