@@ -67,8 +67,5 @@
     <div class="us-map-tip" role="tooltip" hidden></div>
   </div>
   <div class="us-map-note">Also visited: {% for place in travel.also_visited %}{% if forloop.index0 > 0 %}{% if forloop.last %} and {% else %}, {% endif %}{% endif %}{{ place.name }} {{ place.emoji }}{% endfor %}</div>
-  <details class="us-map-list">
-    <summary>Visited states ({{ travel.visited_states.size }})</summary>
-    <p>{% for state in travel.visited_states %}{{ state.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-  </details>
+  <p class="us-map-list">Visited states: {% for state in travel.visited_states %}{{ state.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 </div>

@@ -701,20 +701,10 @@ html[data-theme="dark"] .us-map {
 }
 
 .us-map-list {
-  margin-top: 0.35em;
+  margin: 0.3em 0 0;
   color: var(--global-text-color-light);
   font-size: 0.85em;
-
-  summary {
-    width: fit-content;
-    cursor: pointer;
-  }
-
-  p {
-    margin: 0.4em 0 0;
-    font-size: 0.92em;
-    line-height: 1.6;
-  }
+  line-height: 1.6;
 }
 
 /* --------------------------------------------------------------------------
