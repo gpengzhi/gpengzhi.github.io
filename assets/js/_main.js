@@ -152,7 +152,7 @@ $(document).ready(function () {
       if (active && active !== st) active.classList.remove("is-active");
       active = st;
       st.classList.add("is-active");
-      tip.textContent = `${st.getAttribute("data-name")} · ${statusOf(st)}`;
+      tip.textContent = st.getAttribute("data-name");
       tip.hidden = false;
       place(clientX, clientY);
     };
