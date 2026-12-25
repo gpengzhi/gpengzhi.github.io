@@ -6,33 +6,8 @@
     "SP",
     "CV"
   ],
-  "updated": "2026-12-24T08:07:02Z",
+  "updated": "2026-12-25T08:25:48Z",
   "deadlines": [
-    {
-      "id": "coling27_2",
-      "title": "COLING 2027",
-      "description": "International Conference on Computational Linguistics",
-      "conference_date": "May 9-14 (in-person) and 6-7 (virtual), 2027.",
-      "subjects": [
-        "NLP"
-      ],
-      "website": "https://2027.coling-iccl.org/",
-      "detail_url": "http://aideadlines.org/conference?id=coling27_2",
-      "deadline_utc": "2026-12-24T11:59:59Z"
-    },
-    {
-      "id": "naacl27_2",
-      "title": "NAACL 2027",
-      "description": "The Annual Conference of the North American Chapter of the Association for Computational Linguistics",
-      "conference_date": "June 1-5, 2027.",
-      "subjects": [
-        "NLP",
-        "SP"
-      ],
-      "website": "https://2027.naacl.org/",
-      "detail_url": "http://aideadlines.org/conference?id=naacl27_2",
-      "deadline_utc": "2026-12-24T11:59:59Z"
-    },
     {
       "id": "acl27",
       "title": "ACL 2027",
@@ -121,6 +96,54 @@
       "deadline_utc": "2027-02-10T11:59:59Z"
     },
     {
+      "id": "uai27",
+      "title": "UAI 2027",
+      "description": "Conference on Uncertainty in Artificial Intelligence",
+      "conference_date": "August 17-19, 2027.",
+      "subjects": [
+        "ML"
+      ],
+      "website": "https://www.auai.org/uai2027/",
+      "detail_url": "http://aideadlines.org/conference?id=uai27",
+      "deadline_utc": "2027-02-27T11:59:59Z"
+    },
+    {
+      "id": "iccv27",
+      "title": "ICCV 2027",
+      "description": "IEEE International Conference on Computer Vision",
+      "conference_date": "October 5-7, 2027.",
+      "subjects": [
+        "CV"
+      ],
+      "website": "https://iccv.thecvf.com/Conferences/2027",
+      "detail_url": "http://aideadlines.org/conference?id=iccv27",
+      "deadline_utc": "2027-03-12T11:59:59Z"
+    },
+    {
+      "id": "ecmlpkdd2027",
+      "title": "ECML-PKDD 2027",
+      "description": "European Conference on Machine Learning and 25th Principles and Practice of Knowledge Discovery in Databases",
+      "conference_date": "August 30-September 3, 2027.",
+      "subjects": [
+        "ML"
+      ],
+      "website": "https://ecmlpkdd.org/2027/",
+      "detail_url": "http://aideadlines.org/conference?id=ecmlpkdd2027",
+      "deadline_utc": "2027-03-13T11:59:59Z"
+    },
+    {
+      "id": "icann2027",
+      "title": "ICANN 2027",
+      "description": "International Conference on Artificial Neural Networks",
+      "conference_date": "August 24-27, 2027.",
+      "subjects": [
+        "ML"
+      ],
+      "website": "https://e-nns.org/icann2027/",
+      "detail_url": "http://aideadlines.org/conference?id=icann2027",
+      "deadline_utc": "2027-03-17T11:59:59Z"
+    },
+    {
       "id": "icip27",
       "title": "ICIP 2027",
       "description": "The IEEE International Conference on Image Processing",
@@ -145,7 +168,7 @@
       ],
       "website": "https://ecai2027.org/",
       "detail_url": "http://aideadlines.org/conference?id=ecai27",
-      "deadline_utc": "2027-04-15T11:59:59Z"
+      "deadline_utc": "2027-05-01T11:59:59Z"
     }
   ]
 }
