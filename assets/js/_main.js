@@ -78,17 +78,18 @@ $(document).ready(function () {
     }
   });
 
-  // Live countdown labels for conference deadline rows
-  const $deadlines = $(".deadline-left[data-deadline]");
-  if ($deadlines.length) {
+  // Live countdown labels for conference deadline rows; drop rows once passed
+  const $deadlineList = $(".deadline-list");
+  if ($deadlineList.length) {
     const pad2 = (n) => String(n).padStart(2, "0");
     const updateDeadlines = () => {
-      $deadlines.each(function () {
-        const deadline = new Date($(this).attr("data-deadline"));
+      $deadlineList.find(".deadline-item").each(function () {
+        const $item = $(this);
+        const deadline = new Date($item.find(".deadline-left").attr("data-deadline"));
         if (isNaN(deadline.getTime())) return;
         const diff = deadline.getTime() - Date.now();
         if (diff <= 0) {
-          $(this).text("passed").removeClass("is-soon");
+          $item.remove();
           return;
         }
         const total = Math.floor(diff / 1000);
@@ -96,13 +97,19 @@ $(document).ready(function () {
         const hours = Math.floor((total % 86400) / 3600);
         const minutes = Math.floor((total % 3600) / 60);
         const seconds = total % 60;
-        $(this)
+        $item.find(".deadline-left")
           .text(`${days}d ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`)
           .toggleClass("is-soon", diff <= 7 * 864e5);
       });
+      if (!$deadlineList.find(".deadline-item").length) {
+        $deadlineList.remove();
+        $(".deadline-source").remove();
+        $(".deadline-empty").removeAttr("hidden");
+        clearInterval(deadlineTimer);
+      }
     };
+    let deadlineTimer = setInterval(updateDeadlines, 1000);
     updateDeadlines();
-    setInterval(updateDeadlines, 1000);
   }
 
   // Init smooth scroll, this needs to be slightly more than then fixed masthead height

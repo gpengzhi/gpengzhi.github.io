@@ -27,6 +27,7 @@ author_profile: true
   </li>
   {% endfor %}
 </ol>
+<p class="deadline-empty" hidden>No upcoming deadlines right now — see <a href="{{ deadline_data.source | escape }}">AI Deadlines</a> for the latest schedule.</p>
 {% else %}
 <p>See upcoming deadlines on <a href="http://aideadlines.org/?sub=ML,NLP,SP,CV">AI Deadlines</a>.</p>
 {% endif %}

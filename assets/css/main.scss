@@ -463,7 +463,8 @@ a.link-pill {
    Conference deadlines (Miscellaneous page)
    -------------------------------------------------------------------------- */
 
-.deadline-source {
+.deadline-source,
+.deadline-empty {
   margin: 0.2em 0 0.5em;
   color: var(--global-text-color-light);
   font-size: 0.82rem;
