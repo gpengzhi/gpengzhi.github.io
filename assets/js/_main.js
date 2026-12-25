@@ -112,6 +112,114 @@ $(document).ready(function () {
     updateDeadlines();
   }
 
+  // Travel map: tooltip on hover, tap and keyboard; arrow keys move between states
+  const initUsMap = (root) => {
+    if (!root || root.dataset.usmapReady) return;
+    root.dataset.usmapReady = "1";
+    const tip = root.querySelector(".us-map-tip");
+    const frame = root.querySelector(".us-map-frame");
+    const states = Array.prototype.slice.call(root.querySelectorAll(".state"));
+    let active = null;
+    let pinned = false;
+
+    const statusOf = (st) => (st.classList.contains("visited") ? "Visited" : "Not visited");
+
+    const place = (clientX, clientY) => {
+      const rect = frame.getBoundingClientRect();
+      const frameW = frame.clientWidth;
+      const frameH = frame.clientHeight;
+      const tipW = tip.offsetWidth;
+      const tipH = tip.offsetHeight;
+      const pad = 4;
+      let left = clientX - rect.left - frame.clientLeft;
+      let top = clientY - rect.top - frame.clientTop;
+
+      left = frameW > tipW + 2 * pad
+        ? Math.min(Math.max(left, tipW / 2 + pad), frameW - tipW / 2 - pad)
+        : frameW / 2;
+
+      const aboveFits = top - 1.3 * tipH >= pad;
+      const belowFits = top + 1.3 * tipH <= frameH - pad;
+      const below = !aboveFits && belowFits;
+      if (!aboveFits && !below) top = 1.3 * tipH + pad;
+
+      tip.classList.toggle("is-below", below);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    };
+
+    const show = (st, clientX, clientY) => {
+      if (active && active !== st) active.classList.remove("is-active");
+      active = st;
+      st.classList.add("is-active");
+      tip.textContent = `${st.getAttribute("data-name")} · ${statusOf(st)}`;
+      tip.hidden = false;
+      place(clientX, clientY);
+    };
+
+    const hide = () => {
+      if (active) active.classList.remove("is-active");
+      active = null;
+      pinned = false;
+      tip.hidden = true;
+    };
+
+    states.forEach((st, i) => {
+      st.setAttribute("role", "img");
+      st.setAttribute("aria-label", `${st.getAttribute("data-name")}, ${statusOf(st).toLowerCase()}`);
+      st.setAttribute("tabindex", i === 0 ? "0" : "-1");
+
+      st.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch" || pinned) return;
+        show(st, e.clientX, e.clientY);
+      });
+      st.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || pinned || active !== st) return;
+        place(e.clientX, e.clientY);
+      });
+      st.addEventListener("pointerleave", () => {
+        if (!pinned) hide();
+      });
+      st.addEventListener("click", (e) => {
+        if (pinned && active === st) {
+          hide();
+          return;
+        }
+        pinned = true;
+        show(st, e.clientX, e.clientY);
+      });
+      st.addEventListener("focus", () => {
+        const rect = st.getBoundingClientRect();
+        pinned = false;
+        show(st, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+      st.addEventListener("blur", () => {
+        if (active === st) hide();
+      });
+      st.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = states[(i + 1) % states.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = states[(i - 1 + states.length) % states.length];
+        else if (e.key === "Home") next = states[0];
+        else if (e.key === "End") next = states[states.length - 1];
+        else if (e.key === "Escape") { hide(); return; }
+        else return;
+        e.preventDefault();
+        st.setAttribute("tabindex", "-1");
+        next.setAttribute("tabindex", "0");
+        next.focus();
+      });
+    });
+
+    // A tap/click outside the state dismisses a pinned tooltip
+    document.addEventListener("pointerdown", (e) => {
+      if (!pinned) return;
+      const target = e.target && e.target.closest ? e.target.closest(".state") : null;
+      if (!target || !root.contains(target)) hide();
+    });
+  };
+  document.querySelectorAll(".us-map").forEach(initUsMap);
+
   // Init smooth scroll, this needs to be slightly more than then fixed masthead height
   $("a").smoothScroll({
     offset: -scssMastheadHeight,

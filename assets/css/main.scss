@@ -556,6 +556,168 @@ a.link-pill {
 }
 
 /* --------------------------------------------------------------------------
+   Travel map (Miscellaneous page)
+   -------------------------------------------------------------------------- */
+
+.us-map {
+  --usmap-unvisited: #e4dfd4;
+  --usmap-unvisited-hover: #d2cbbc;
+  --usmap-visited: #3d7d5f;
+  --usmap-visited-hover: #326a50;
+  --usmap-visited-text: #2f6b50;
+  --usmap-stroke: #faf8f4;
+  --usmap-bg: #faf8f4;
+  max-width: 640px;
+  margin: 0.4em 0 1.2em;
+}
+
+html[data-theme="dark"] .us-map {
+  --usmap-unvisited: #2b2822;
+  --usmap-unvisited-hover: #3a362e;
+  --usmap-visited: #4e9a78;
+  --usmap-visited-hover: #5fb08c;
+  --usmap-visited-text: #6fc29b;
+  --usmap-stroke: #15130f;
+  --usmap-bg: #1c1a15;
+}
+
+.us-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em 1em;
+  margin-bottom: 0.55em;
+}
+
+.us-map-count {
+  font-size: 0.95em;
+  color: var(--global-text-color);
+
+  .us-map-num {
+    color: var(--usmap-visited-text);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.us-map-legend {
+  display: flex;
+  gap: 0.9em;
+  font-size: 0.78em;
+  color: var(--global-text-color-light);
+}
+
+.us-map-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.us-map-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 3px;
+  background: var(--usmap-unvisited);
+
+  &--visited {
+    background: var(--usmap-visited);
+  }
+}
+
+.us-map-frame {
+  position: relative;
+  padding: 0.6em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 12px;
+  background: var(--usmap-bg);
+}
+
+.us-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.us-map .state {
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+
+  path {
+    fill: var(--usmap-unvisited);
+    stroke: var(--usmap-stroke);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition: fill .15s ease;
+  }
+
+  &.visited path {
+    fill: var(--usmap-visited);
+  }
+
+  @media (hover: hover) {
+    &:hover path {
+      fill: var(--usmap-unvisited-hover);
+    }
+
+    &.visited:hover path {
+      fill: var(--usmap-visited-hover);
+    }
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible path {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+}
+
+.us-map-tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  padding: 2px 8px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 4px;
+  background: rgba(29, 27, 23, 0.92);
+  color: #faf8f4;
+  font-size: 0.8em;
+  white-space: nowrap;
+  transform: translate(-50%, -130%);
+
+  &.is-below {
+    transform: translate(-50%, 30%);
+  }
+}
+
+.us-map-note {
+  margin-top: 0.55em;
+  color: var(--global-text-color-light);
+  font-size: 0.85em;
+}
+
+.us-map-list {
+  margin-top: 0.35em;
+  color: var(--global-text-color-light);
+  font-size: 0.85em;
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0.4em 0 0;
+    font-size: 0.92em;
+    line-height: 1.6;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Contact list (About page)
    -------------------------------------------------------------------------- */
 
