@@ -6,7 +6,7 @@
     "SP",
     "CV"
   ],
-  "updated": "2026-12-25T08:25:48Z",
+  "updated": "2026-12-26T13:09:45Z",
   "deadlines": [
     {
       "id": "acl27",
@@ -94,6 +94,18 @@
       "website": "https://interspeech2027.org/",
       "detail_url": "http://aideadlines.org/conference?id=interspeech27",
       "deadline_utc": "2027-02-10T11:59:59Z"
+    },
+    {
+      "id": "miccai27",
+      "title": "MICCAI 2027",
+      "description": "International Conference on Medical Image Computing and Computer Assisted Intervention",
+      "conference_date": "September 28-30, 2027.",
+      "subjects": [
+        "CV"
+      ],
+      "website": "https://conferences.miccai.org/2027/en/",
+      "detail_url": "http://aideadlines.org/conference?id=miccai27",
+      "deadline_utc": "2027-02-26T07:59:59Z"
     },
     {
       "id": "uai27",

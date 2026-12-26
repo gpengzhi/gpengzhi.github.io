@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 SOURCE_URL = "http://aideadlines.org/?sub=ML,NLP,SP,CV"
 SUBJECT_ORDER = ["ML", "NLP", "SP", "CV"]
@@ -35,6 +36,16 @@ DEADLINE_RE = re.compile(
 TZ_RE = re.compile(
     r"UTC(?:(?P<sign>[+-])(?P<hours>\d{1,2})(?::?(?P<minutes>\d{2}))?)?"
 )
+# aideadlines.org mostly uses fixed UTC offsets, but some entries use
+# abbreviations (e.g. MICCAI lists "PT"). Map the common ones to IANA zones so
+# zoneinfo can apply the right daylight-saving offset for the deadline date.
+TZ_ABBREVIATIONS = {
+    "AoE": "Etc/GMT+12",
+    "PT": "America/Los_Angeles",
+    "MT": "America/Denver",
+    "CT": "America/Chicago",
+    "ET": "America/New_York",
+}
 
 
 def strip_tags(text: str) -> str:
@@ -51,16 +62,25 @@ def safe_http_url(url: str) -> str:
     return url if url.startswith(("http://", "https://")) else ""
 
 
-def parse_utc_offset(tz: str) -> timedelta:
-    match = TZ_RE.fullmatch(tz.strip())
-    if not match:
-        raise ValueError(f"Unsupported timezone: {tz!r}")
-    if not match.group("sign"):
-        return timedelta(0)
-    offset = timedelta(
-        hours=int(match.group("hours")), minutes=int(match.group("minutes") or 0)
-    )
-    return -offset if match.group("sign") == "-" else offset
+def parse_deadline_utc(dt: str, tz: str) -> datetime:
+    local = datetime.strptime(dt, "%Y-%m-%d %H:%M:%S")
+    tz = tz.strip()
+    match = TZ_RE.fullmatch(tz)
+    if match:
+        offset = timedelta(0)
+        if match.group("sign"):
+            offset = timedelta(
+                hours=int(match.group("hours")), minutes=int(match.group("minutes") or 0)
+            )
+            if match.group("sign") == "-":
+                offset = -offset
+        return (local - offset).replace(tzinfo=timezone.utc)
+    zone_name = TZ_ABBREVIATIONS.get(tz, tz)
+    try:
+        zone = ZoneInfo(zone_name)
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise ValueError(f"Unsupported timezone: {tz!r}") from exc
+    return local.replace(tzinfo=zone).astimezone(timezone.utc)
 
 
 def fetch(url: str) -> str:
@@ -118,12 +138,11 @@ def main() -> int:
         if item is None:
             continue
         try:
-            local = datetime.strptime(match.group("dt"), "%Y-%m-%d %H:%M:%S")
-            utc = local - parse_utc_offset(match.group("tz"))
+            utc = parse_deadline_utc(match.group("dt"), match.group("tz"))
         except ValueError as exc:
             print(f"Skipping {item['id']}: {exc}")
             continue
-        item["deadline_utc"] = utc.replace(tzinfo=timezone.utc)
+        item["deadline_utc"] = utc
         parsed_deadlines += 1
     if parsed_deadlines == 0:
         raise SystemExit("No deadlines parsed; aideadlines.org markup may have changed.")
