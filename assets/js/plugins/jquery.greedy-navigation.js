@@ -5,6 +5,9 @@
 *
 */
 
+// Tell the stylesheet the collapsed-nav layout is available (drops the wrap fallback)
+document.documentElement.classList.add('js-ready');
+
 var $nav = $('#site-nav');
 var $btn = $('#site-nav button');
 var $vlinks = $('#site-nav .visible-links');
@@ -12,6 +15,11 @@ var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
 var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
+
+function setMenuOpen(open) {
+  $hlinks.toggleClass('hidden', !open);
+  $btn.toggleClass('close', open).attr('aria-expanded', open ? 'true' : 'false');
+}
 
 function updateNav() {
 
@@ -50,13 +58,13 @@ function updateNav() {
     // Hide the dropdown btn if hidden list is empty
     if (breaks.length < 1) {
       $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
+      setMenuOpen(false);
     }
   }
 
-  // Keep counter updated
+  // Keep counter and menu state attributes updated
   $btn.attr("count", breaks.length);
+  $btn.attr("aria-expanded", $hlinks.hasClass("hidden") ? "false" : "true");
 
   // update masthead height and the body/sidebar top padding
   var mastheadHeight = $('.masthead').height();
@@ -79,8 +87,20 @@ screen.orientation.addEventListener("change", function () {
 });
 
 $btn.on('click', function () {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
+  setMenuOpen($hlinks.hasClass('hidden'));
+});
+
+// Close the menu when clicking outside it or pressing Escape
+$(document).on('click', function (e) {
+  if (!$hlinks.hasClass('hidden') && !$(e.target).closest('#site-nav').length) {
+    setMenuOpen(false);
+  }
+});
+$(document).on('keydown', function (e) {
+  if (e.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+    setMenuOpen(false);
+    $btn.trigger('focus');
+  }
 });
 
 updateNav();

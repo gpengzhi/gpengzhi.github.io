@@ -30,9 +30,9 @@
     "layout/archive",
     "layout/sidebar",
 
-    "vendor/font-awesome/fontawesome",
+    "icons-fontawesome",
     "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands"
+    "icons-brands"
 ;
 
 /* ==========================================================================
@@ -48,6 +48,47 @@
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Respect the system "reduce motion" setting: no fades, no animated scrolling */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Navigation fallback (until the nav script runs, or without scripts)
+   -------------------------------------------------------------------------- */
+
+/* The links cannot collapse into the menu before the script runs, so let them
+   wrap instead of overflowing the viewport. */
+html:not(.js-ready) .greedy-nav {
+  .visible-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  button {
+    display: none;
+  }
+}
+
+/* Scripts disabled entirely: a fixed masthead would cover the content under
+   the wrapped links, so keep it in the normal flow. */
+html.no-js {
+  body {
+    padding-top: 0;
+  }
+
+  .masthead {
+    position: static;
+  }
 }
 
 /* Skip link (first focusable element on the page) */
@@ -118,6 +159,12 @@ html[data-theme="dark"] .badge-highlight {
 .page__content h2[id],
 .archive > h2[id] {
   scroll-margin-top: 5.5rem;
+}
+
+/* Same for the skip-link target when the jump is native (no smooth scroll) */
+
+#main {
+  scroll-margin-top: $masthead-height;
 }
 
 /* --------------------------------------------------------------------------
@@ -206,6 +253,11 @@ a.btn-pill {
   white-space: nowrap;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
+  /* Let long labels wrap on very narrow screens or at large text sizes */
+  @media (max-width: 360px) {
+    white-space: normal;
+  }
+
   .fa,
   .ai {
     color: var(--global-text-color-light);
@@ -255,7 +307,7 @@ a.link-pill {
   align-items: center;
   gap: 0.3em;
   margin: 0 0.1em 0.15em 0.2em;
-  padding: 0.08em 0.62em;
+  padding: 0.1em 0.62em;
   border: 1px solid var(--global-border-color);
   border-radius: 999px;
   background: var(--surface-1);
@@ -1048,13 +1100,33 @@ html[data-theme="dark"] .us-map {
     pointer-events: none;
   }
 
-  /* Hover tooltips are for mouse/trackpad users only; on touch screens :hover
-     can stick after a tap. _main.js shifts the bubble away from screen edges. */
+  /* Hover tooltips are for mouse/trackpad users; on touch screens :hover can
+     stick after a tap, so _main.js toggles .is-open on tap instead. It also
+     shifts the bubble away from the screen edges. */
   @media (hover: hover) {
     &[data-tooltip]:hover::after {
       display: block;
       animation: tag-tooltip-in 0.15s ease both;
     }
+  }
+
+  &[data-tooltip].is-open::after {
+    display: block;
+    animation: tag-tooltip-in 0.15s ease both;
+  }
+
+  /* Measurement state used by _main.js: the bubble is laid out at the viewport
+     origin so that reading its width cannot widen the page. */
+  &[data-tooltip].is-measuring::after {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    visibility: hidden;
+    transform: none;
+    animation: none;
   }
 }
 

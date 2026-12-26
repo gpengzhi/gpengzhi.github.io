@@ -27,6 +27,20 @@ npm install
 npm run uglify
 ```
 
+## Icons
+
+The Font Awesome and Academicons fonts are subset to the glyphs the site uses,
+and `_sass/_icons-used.scss` holds only the matching Font Awesome classes. After
+adding or removing an icon class (e.g. `fa-brands fa-x-twitter`) in `_pages/`,
+`_includes/`, `_layouts/` or `assets/js/`, regenerate them:
+
+```bash
+python3 -m pip install fonttools brotli   # once
+python3 scripts/subset_fonts.py           # or: --check to verify without writing
+```
+
+The full fonts are kept in `assets/fonts-src/` (excluded from the built site).
+
 ## Updating content
 
 Edit `_pages/*.md` directly. When a paper is accepted, update

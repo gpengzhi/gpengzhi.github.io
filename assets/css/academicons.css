@@ -9,7 +9,8 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src:url('../fonts/academicons.woff') format('woff');
+    src:url('../fonts/academicons.woff2') format('woff2'),
+        url('../fonts/academicons.woff') format('woff');
 }
 .ai {
   font-family: 'Academicons';

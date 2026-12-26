@@ -65,10 +65,26 @@ $(document).ready(function () {
   fitvids();
 
   // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
-    $(this).attr("aria-expanded", $(this).hasClass("open") ? "true" : "false");
+  const $authorUrls = $(".author__urls");
+  const $authorUrlsBtn = $(".author__urls-wrapper button");
+  const closeAuthorUrls = function () {
+    if (!$authorUrlsBtn.hasClass("open")) return;
+    $authorUrls.stop(true, true).fadeOut("fast");
+    $authorUrlsBtn.removeClass("open").attr("aria-expanded", "false");
+  };
+  $authorUrlsBtn.on("click", function () {
+    $authorUrls.stop(true, true).fadeToggle("fast");
+    $authorUrlsBtn.toggleClass("open");
+    $authorUrlsBtn.attr("aria-expanded", $authorUrlsBtn.hasClass("open") ? "true" : "false");
+  });
+  $(document).on("click", function (e) {
+    if (!$(e.target).closest(".author__urls-wrapper").length) closeAuthorUrls();
+  });
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" && $authorUrlsBtn.hasClass("open")) {
+      closeAuthorUrls();
+      $authorUrlsBtn.trigger("focus");
+    }
   });
 
   // Restore the follow menu if toggled on a window resize
@@ -78,30 +94,79 @@ $(document).ready(function () {
     }
   });
 
-  // Keep venue tooltips on the Resume page inside the viewport: the bubble is
-  // centered on its tag, so tags near either edge need a small horizontal shift
-  $(".tag[data-tooltip]").on("mouseenter", function () {
-    const tag = this;
-    tag.style.removeProperty("--tip-shift");
+  // Venue tooltips on the Resume page. The bubble is centered on its tag, so
+  // tags near either screen edge need a small horizontal shift to stay visible.
+  const $tags = $(".tag[data-tooltip]");
+  const clampTooltip = (tag) => {
+    // Measure with the bubble pinned to the viewport origin (.is-measuring).
+    // Laying out an unclamped bubble on the right would widen the page, and
+    // that overflow sticks until the next layout, so the bubble must never be
+    // laid out in place before its shift is known.
+    tag.classList.add("is-measuring");
     const tipWidth = parseFloat(getComputedStyle(tag, "::after").width);
-    if (!tipWidth) return;
     const rect = tag.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
-    const pad = 8;
-    let shift = 0;
-    if (center - tipWidth / 2 < pad) {
-      shift = pad - (center - tipWidth / 2);
-    } else if (center + tipWidth / 2 > window.innerWidth - pad) {
-      shift = (window.innerWidth - pad) - (center + tipWidth / 2);
+    if (tipWidth) {
+      const center = rect.left + rect.width / 2;
+      const pad = 8;
+      let shift = 0;
+      if (center - tipWidth / 2 < pad) {
+        shift = pad - (center - tipWidth / 2);
+      } else if (center + tipWidth / 2 > window.innerWidth - pad) {
+        shift = (window.innerWidth - pad) - (center + tipWidth / 2);
+      }
+      if (shift) {
+        tag.style.setProperty("--tip-shift", `${shift}px`);
+      } else {
+        tag.style.removeProperty("--tip-shift");
+      }
     }
-    if (shift) tag.style.setProperty("--tip-shift", `${shift}px`);
+    tag.classList.remove("is-measuring");
+  };
+  $tags.on("mouseenter", function () {
+    clampTooltip(this);
   }).on("mouseleave", function () {
     this.style.removeProperty("--tip-shift");
   });
 
+  // Touch screens have no hover, so tap a tag to show or hide its full name
+  if (!window.matchMedia("(hover: hover)").matches) {
+    const closeTags = () => $tags.filter(".is-open").removeClass("is-open");
+    $tags.on("click", function () {
+      const wasOpen = this.classList.contains("is-open");
+      closeTags();
+      if (!wasOpen) {
+        this.classList.add("is-open");
+        clampTooltip(this);
+      }
+    });
+    $(document).on("click", function (e) {
+      if (!$(e.target).closest(".tag[data-tooltip]").length) closeTags();
+    });
+    $(document).on("keydown", function (e) {
+      if (e.key === "Escape") closeTags();
+    });
+  }
+
   // Live countdown labels for conference deadline rows; drop rows once passed
   const $deadlineList = $(".deadline-list");
   if ($deadlineList.length) {
+    // Show each deadline in the visitor's local time; the markup keeps UTC as
+    // the no-script fallback and the <time datetime> value stays in UTC.
+    try {
+      const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+      const timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      $deadlineList.find(".deadline-item").each(function () {
+        const $item = $(this);
+        const deadline = new Date($item.find(".deadline-left").attr("data-deadline"));
+        if (isNaN(deadline.getTime())) return;
+        const $date = $item.find(".deadline-date");
+        const $time = $item.find("time");
+        $date.attr("title", `${$time.text()} ${$item.find(".deadline-time").text()}`);
+        $time.text(dateFmt.format(deadline));
+        $item.find(".deadline-time").text(timeFmt.format(deadline));
+      });
+    } catch (e) { /* Intl unavailable: keep the UTC text */ }
+
     const pad2 = (n) => String(n).padStart(2, "0");
     const updateDeadlines = () => {
       $deadlineList.find(".deadline-item").each(function () {
@@ -241,10 +306,13 @@ $(document).ready(function () {
   };
   document.querySelectorAll(".us-map").forEach(initUsMap);
 
-  // Init smooth scroll, this needs to be slightly more than then fixed masthead height
-  $("a").smoothScroll({
-    offset: -scssMastheadHeight,
-    preventDefault: false,
-  });
+  // Init smooth scroll (skipped when the visitor prefers reduced motion); the
+  // offset needs to be slightly more than the fixed masthead height
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $("a").smoothScroll({
+      offset: -scssMastheadHeight,
+      preventDefault: false,
+    });
+  }
 
 });

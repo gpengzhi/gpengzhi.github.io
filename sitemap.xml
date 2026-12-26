@@ -1,0 +1,14 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in site.html_pages %}
+{% if p.sitemap != false and p.url != "/404.html" %}
+  <url>
+    <loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+  </url>
+{% endif %}
+{% endfor %}
+</urlset>

@@ -19,7 +19,7 @@ author_profile: true
 [GemmaX](https://github.com/xiaomi-research/gemmax) is a family of many-to-many LLM-based multilingual translation models that adopt multilingual continual pretraining with a Parallel-First Monolingual-Second (PFMS) data mixing strategy and instruction fine-tuning with high-quality translation prompts.
 
 <figure class="project-figure">
-  <img src="/images/gemmax.png" alt="GemmaX multilingual translation model banner" width="1324" height="745" loading="lazy" decoding="async">
+  <img src="/images/gemmax.webp" alt="GemmaX multilingual translation model banner" width="1324" height="745" loading="lazy" decoding="async">
 </figure>
 
 ## Forte: Composing Diverse NLP Tools for Text Retrieval, Analysis and Generation {#forte}
@@ -27,7 +27,7 @@ author_profile: true
 [Forte](https://github.com/asyml/forte) is a flexible, composable system designed for text processing, providing integrated architecture support for a wide spectrum of tasks, from Information Retrieval to Natural Language Processing (including text analysis and language generation). Built on principled abstractions and design patterns, Forte provides a platform to gather cutting-edge NLP and ML technologies in a composable manner.
 
 <figure class="project-figure project-figure--logo">
-  <img src="/images/forte.png" alt="Forte logo" width="1476" height="444" loading="lazy" decoding="async">
+  <img src="/images/forte.webp" alt="Forte logo" width="1476" height="444" loading="lazy" decoding="async">
 </figure>
 
 ## Texar: A Modularized, Versatile, and Extensible Toolkit for Text Generation {#texar}
@@ -35,5 +35,5 @@ author_profile: true
 [Texar-PyTorch](https://github.com/asyml/texar-pytorch) is an open-source toolkit based on PyTorch, aiming to support a broad set of machine learning tasks, especially text generation tasks such as machine translation, dialog, summarization, content manipulation, and language modeling. Texar is designed for both researchers and practitioners for fast prototyping and experimentation.
 
 <figure class="project-figure project-figure--logo">
-  <img src="/images/texar.png" alt="Texar logo" width="1262" height="420" loading="lazy" decoding="async">
+  <img src="/images/texar.webp" alt="Texar logo" width="1262" height="420" loading="lazy" decoding="async">
 </figure>

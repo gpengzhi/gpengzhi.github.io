@@ -125,11 +125,6 @@ a {
   &:focus-visible {
     @extend %tab-focus;
   }
-
-  &:hover,
-  &:active {
-    outline: 0;
-  }
 }
 
 /* code */
