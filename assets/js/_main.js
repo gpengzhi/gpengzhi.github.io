@@ -78,6 +78,27 @@ $(document).ready(function () {
     }
   });
 
+  // Keep venue tooltips on the Resume page inside the viewport: the bubble is
+  // centered on its tag, so tags near either edge need a small horizontal shift
+  $(".tag[data-tooltip]").on("mouseenter", function () {
+    const tag = this;
+    tag.style.removeProperty("--tip-shift");
+    const tipWidth = parseFloat(getComputedStyle(tag, "::after").width);
+    if (!tipWidth) return;
+    const rect = tag.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    const pad = 8;
+    let shift = 0;
+    if (center - tipWidth / 2 < pad) {
+      shift = pad - (center - tipWidth / 2);
+    } else if (center + tipWidth / 2 > window.innerWidth - pad) {
+      shift = (window.innerWidth - pad) - (center + tipWidth / 2);
+    }
+    if (shift) tag.style.setProperty("--tip-shift", `${shift}px`);
+  }).on("mouseleave", function () {
+    this.style.removeProperty("--tip-shift");
+  });
+
   // Live countdown labels for conference deadline rows; drop rows once passed
   const $deadlineList = $(".deadline-list");
   if ($deadlineList.length) {

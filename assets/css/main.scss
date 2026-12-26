@@ -1029,8 +1029,11 @@ html[data-theme="dark"] .us-map {
     left: 50%;
     bottom: calc(100% + 0.5em);
     z-index: 30;
+    /* Hidden with display:none, not visibility:hidden: an invisible absolutely
+       positioned bubble still adds to the page's scrollable width. */
+    display: none;
     width: max-content;
-    max-width: min(18rem, 70vw);
+    max-width: min(18rem, calc(100vw - 1.5rem));
     padding: 0.42em 0.65em;
     border-radius: 6px;
     background: var(--global-text-color);
@@ -1041,17 +1044,28 @@ html[data-theme="dark"] .us-map {
     text-align: center;
     white-space: normal;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 0.25em);
+    transform: translate(calc(-50% + var(--tip-shift, 0px)), 0);
     pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
   }
 
-  &[data-tooltip]:hover::after {
+  /* Hover tooltips are for mouse/trackpad users only; on touch screens :hover
+     can stick after a tap. _main.js shifts the bubble away from screen edges. */
+  @media (hover: hover) {
+    &[data-tooltip]:hover::after {
+      display: block;
+      animation: tag-tooltip-in 0.15s ease both;
+    }
+  }
+}
+
+@keyframes tag-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tip-shift, 0px)), 0.25em);
+  }
+  to {
     opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translate(calc(-50% + var(--tip-shift, 0px)), 0);
   }
 }
 
