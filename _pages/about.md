@@ -43,7 +43,7 @@ I am looking for highly motivated Ph.D. / Master's students with a background in
   </li>
   <li class="news-item news-item--release">
     <span class="news-date">Jul 2026</span>
-    <span class="news-text">Released <a href="https://seerray-lab.github.io/Xiaomi-GUI/">Xiaomi-GUI-0</a>, our GUI agent for real mobile environments.</span>
+    <span class="news-text">Released <a href="https://seerray-lab.github.io/Xiaomi-GUI-0-Blog/">Xiaomi-GUI-0</a>, our GUI agent for real mobile environments.</span>
   </li>
 </ol>
 
