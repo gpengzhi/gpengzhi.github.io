@@ -6,7 +6,7 @@
     "SP",
     "CV"
   ],
-  "updated": "2026-12-26T13:09:45Z",
+  "updated": "2026-12-31T10:23:46Z",
   "deadlines": [
     {
       "id": "acl27",
@@ -142,30 +142,6 @@
       "website": "https://ecmlpkdd.org/2027/",
       "detail_url": "http://aideadlines.org/conference?id=ecmlpkdd2027",
       "deadline_utc": "2027-03-13T11:59:59Z"
-    },
-    {
-      "id": "icann2027",
-      "title": "ICANN 2027",
-      "description": "International Conference on Artificial Neural Networks",
-      "conference_date": "August 24-27, 2027.",
-      "subjects": [
-        "ML"
-      ],
-      "website": "https://e-nns.org/icann2027/",
-      "detail_url": "http://aideadlines.org/conference?id=icann2027",
-      "deadline_utc": "2027-03-17T11:59:59Z"
-    },
-    {
-      "id": "icip27",
-      "title": "ICIP 2027",
-      "description": "The IEEE International Conference on Image Processing",
-      "conference_date": "November 29-December 3, 2027.",
-      "subjects": [
-        "CV"
-      ],
-      "website": "https://2027.ieeeicip.org/",
-      "detail_url": "http://aideadlines.org/conference?id=icip27",
-      "deadline_utc": "2027-04-01T11:59:59Z"
     },
     {
       "id": "ecai27",

@@ -3,7 +3,8 @@
 
 aideadlines.org server-renders every conference and filters by subject in the
 browser, so this script downloads the page, keeps conferences tagged ML, NLP,
-SP or CV, and writes the upcoming deadlines to _data/deadlines.json for Jekyll.
+SP or CV (minus the CCF C-class ones), and writes the upcoming deadlines to
+_data/deadlines.json for Jekyll.
 """
 
 from __future__ import annotations
@@ -46,6 +47,46 @@ TZ_ABBREVIATIONS = {
     "CT": "America/Chicago",
     "ET": "America/New_York",
 }
+
+
+def conference_key(name: str) -> str:
+    """Normalize a CCF abbreviation or an aideadlines.org id/title ("ECML-PKDD", "acl25_2")."""
+    key = re.sub(r"(?:_\d+)+$", "", name.strip().lower())  # round suffix
+    return re.sub(r"[^a-z0-9]", "", key)
+
+
+# CCF C-class conferences are not shown on the page. The list is the CCF
+# recommended-conference directory, 7th edition (2026-03-31); refresh the file
+# when CCF publishes a new edition.
+CCF_C_FILE = Path(__file__).resolve().with_name("ccf_c_conferences.txt")
+CCF_C = frozenset(
+    conference_key(line)
+    for line in CCF_C_FILE.read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.lstrip().startswith("#")
+)
+
+
+# Keys that differ from the abbreviations in the list: aideadlines.org lists 3DV
+# as "c3dv2025", and the CASA conference now calls itself CASA-XR.
+CCF_C_ALIASES = {"c3dv": "3dv", "casaxr": "casa"}
+
+
+def is_ccf_c(*names: str) -> bool:
+    """True if any of the names (an aideadlines.org id and/or title) is a CCF C conference."""
+    for name in names:
+        key = conference_key(name)
+        # Trailing digits are normally a year ("icann2027", "aaai25"), but one
+        # abbreviation in the list ends in digits ("IFIP WG 11.9"), so try the
+        # name as is and without a 2- or 4-digit year.
+        candidates = [key]
+        if key[-2:].isdigit():
+            candidates.append(key[:-2])
+        if key[-4:].isdigit():
+            candidates.append(key[:-4])
+        for candidate in candidates:
+            if candidate in CCF_C or CCF_C_ALIASES.get(candidate, "") in CCF_C:
+                return True
+    return False
 
 
 def strip_tags(text: str) -> str:
@@ -94,11 +135,13 @@ def parse_conferences(page: str) -> dict[str, dict]:
     items: dict[str, dict] = {}
     for match in CONF_RE.finditer(page):
         conf_id = match.group("id")
+        body = match.group("body")
+        title = re.search(r'class="conf-title">\s*<a[^>]*>(.*?)</a>', body, re.S)
+        if is_ccf_c(conf_id, strip_tags(title.group(1)) if title else ""):
+            continue
         subjects = sorted(set(re.findall(r"([A-Z]+)-conf", match.group("cls"))) & SUBJECTS)
         if not subjects:
             continue
-        body = match.group("body")
-        title = re.search(r'class="conf-title">\s*<a[^>]*>(.*?)</a>', body, re.S)
         description = re.search(r'<div class="desc">(.*?)</div>', body, re.S)
         conf_date = re.search(r'<span class="conf-date">(.*?)</span>', body, re.S)
         website = re.search(r'title="Conference Website" href="([^"]+)"', body)
